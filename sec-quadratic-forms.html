@@ -17,9 +17,15 @@
 <title>Quadratic forms</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
 <link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
-<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-2 { system: extends decimal; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-3 { system: extends decimal; prefix: ''; suffix: '.. '; }
+@counter-style ptx-marker-4 { system: extends lower-roman; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-0 { system: extends lower-alpha; prefix: '('; suffix: ') '; }
+</style>
 <script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
 startMathJax({
 hasWebworkReps: false,
@@ -28,7 +34,7 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta property="og:type" content="book">
 <meta name="twitter:title" content="Understanding Linear Algebra">
@@ -37,8 +43,8 @@ lang: "en-US",
 <meta name="twitter:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta property="og:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.48"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.48"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -49,25 +55,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.2.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.18d8728f6d56e11d.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.b388362b5f43738a.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
-<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.8086b62682b271d1.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script><script>// Make *any* div with class 'sagecell-sage' an executable Sage cell
 // Their results will be linked, only within language type
@@ -725,7 +719,7 @@ A = \begin{bmatrix}
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-quad-preview-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-quad-preview-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-quad-preview-2-2-1">A standard <span class="process-math">\(1\times1\)</span> coordinate grid and set of axes.  The horizontal and vertical ranges run from <span class="process-math">\(-4\)</span> to <span class="process-math">\(4\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-quad-preview-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -829,7 +823,7 @@ q\left(\twovec 24\right) = 52.
 </h3>
 <div class="para logical" id="sec-quadratic-forms-4-6-1-1">
 <div class="para">Let’s look at some more examples of quadratic forms.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-4-6-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-4-6-1-1-1">
 <li id="sec-quadratic-forms-4-6-1-1-1-1">
 <div class="para" id="sec-quadratic-forms-4-6-1-1-1-1-1">Consider the symmetric matrix <span class="process-math">\(D = \begin{bmatrix}
 3 \amp 0 \\
@@ -914,7 +908,7 @@ q_A(\xvec) = \xvec\cdot(A\xvec) = \lambda\xvec\cdot\xvec =
 </h3>
 <div class="para logical" id="sec-quadratic-forms-4-12-1-1">
 <div class="para">We can gain some intuition about this problem by graphing the quadratic form and paying particular attention to the unit vectors.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-4-12-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-4-12-1-1-1">
 <li id="sec-quadratic-forms-4-12-1-1-1-1">
 <div class="para" id="sec-quadratic-forms-4-12-1-1-1-1-1">Evaluating the following cell defines the matrix <span class="process-math">\(D = \begin{bmatrix}
 3 \amp 0 \\
@@ -1209,7 +1203,7 @@ Q = \begin{bmatrix}
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-covariance-quad-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-covariance-quad-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-covariance-quad-2-2-1">A standard <span class="process-math">\(1\times1\)</span> coordinate grid, a set of axes, and three data points plotted at <span class="process-math">\((2,1)\text{,}\)</span> <span class="process-math">\((1,2)\text{,}\)</span> and <span class="process-math">\((-3,-3)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-covariance-quad-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1362,7 +1356,7 @@ q_A(\xvec) = q_D(\yvec) =
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-4-20" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="theorem theorem-like" id="sec-quadratic-forms-4-21"><h3 class="heading">
-<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.2.13</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Principal Axes Theorem.</span>
+<span class="type">Theorem</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.2.13</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Principal Axes Theorem.</span>
 </h3>
 <div class="para logical" id="sec-quadratic-forms-4-21-2-1">
 <div class="para">If <span class="process-math">\(A\)</span> is a symmetric <span class="process-math">\(m\times m\)</span> matrix with eigenvalues <span class="process-math">\(\lambda_1,\lambda_2,\ldots,\lambda_m\text{,}\)</span> then the quadratic form <span class="process-math">\(q_A\)</span> can be written, after an orthogonal change of coordinates <span class="process-math">\(\yvec=Q^T\xvec\text{,}\)</span> as</div>
@@ -1405,7 +1399,7 @@ q_A(\xvec) =
 </h3>
 <div class="para logical" id="sec-quadratic-forms-5-5-1-1">
 <div class="para">This activity explores the relationship between the eigenvalues of a symmetric matrix and its definiteness.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-5-5-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-5-5-1-1-1">
 <li id="sec-quadratic-forms-5-5-1-1-1-1">
 <div class="para" id="sec-quadratic-forms-5-5-1-1-1-1-1">Consider the diagonal matrix <span class="process-math">\(D=\begin{bmatrix}
 4 \amp 0 \\
@@ -1425,7 +1419,7 @@ q_A(\xvec) =
 <li id="sec-quadratic-forms-5-5-1-1-1-3">
 <div class="para logical" id="sec-quadratic-forms-5-5-1-1-1-3-1">
 <div class="para">If <span class="process-math">\(D\)</span> is a diagonal matrix, what condition on the diagonal entries guarantee that <span class="process-math">\(D\)</span> is</div>
-<ol class="decimal ol-marker-2" id="sec-quadratic-forms-5-5-1-1-1-3-1-3">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-quadratic-forms-5-5-1-1-1-3-1-3">
 <li id="sec-quadratic-forms-5-5-1-1-1-3-1-3-1">
 <div class="para" id="sec-quadratic-forms-5-5-1-1-1-3-1-3-1-1">positive definite?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-5-5-1-1-1-3-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1470,7 +1464,7 @@ q_A(\xvec) =
 <li id="sec-quadratic-forms-5-5-1-1-1-6">
 <div class="para logical" id="sec-quadratic-forms-5-5-1-1-1-6-1">
 <div class="para">What condition on the eigenvalues of a symmetric matrix <span class="process-math">\(A\)</span> guarantees that <span class="process-math">\(A\)</span> is</div>
-<ol class="decimal ol-marker-2" id="sec-quadratic-forms-5-5-1-1-1-6-1-3">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-quadratic-forms-5-5-1-1-1-6-1-3">
 <li id="sec-quadratic-forms-5-5-1-1-1-6-1-3-1">
 <div class="para" id="sec-quadratic-forms-5-5-1-1-1-6-1-3-1-1">positive definite?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-5-5-1-1-1-6-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1563,7 +1557,7 @@ f_{yy}(x_0,y_0)(y-y_0)^2.
 </h3>
 <div class="para logical" id="sec-quadratic-forms-5-12-1-1">
 <div class="para">Let’s explore how our understanding of quadratic forms helps us determine the behavior of a function <span class="process-math">\(f\)</span> near a critical point.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-5-12-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-5-12-1-1-2">
 <li id="sec-quadratic-forms-5-12-1-1-2-1">
 <div class="para" id="sec-quadratic-forms-5-12-1-1-2-1-1">Consider the function <span class="process-math">\(f(x,y) = 2x^3 - 6xy +
 3y^2\text{.}\)</span>  Find the partial derivatives <span class="process-math">\(f_{x}\)</span> and <span class="process-math">\(f_y\)</span> and use these expressions to determine the critical points of <span class="process-math">\(f\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-5-12-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1648,7 +1642,7 @@ f_{yx}(x_0,y_0) \amp f_{yy}(x_0,y_0)
 <div class="para" id="sec-quadratic-forms-5-15">This observation leads to the Second Derivative Test for multivariable functions.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-5-15" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="proposition theorem-like" id="sec-quadratic-forms-5-16"><h3 class="heading">
-<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.2.18</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Second Derivative Test.</span>
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">7.2.18</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Second Derivative Test.</span>
 </h3>
 <div class="para logical" id="sec-quadratic-forms-5-16-2-1">
 <div class="para">The nature of a critical point of a multivariable function is determined by the Hessian <span class="process-math">\(H\)</span> of the function at the critical point.  If</div>
@@ -1750,26 +1744,26 @@ f_{yx}(x_0,y_0) \amp f_{yy}(x_0,y_0)
 <div class="para logical" id="sec-quadratic-forms-7-1-1-1">
 <div class="para">Suppose that <span class="process-math">\(A = \begin{bmatrix} 4 \amp 2 \\ 2 \amp 7 \end{bmatrix}\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-1-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-1-1-1-2">
 <li id="sec-quadratic-forms-7-1-1-1-2-1">
 <div class="para" id="sec-quadratic-forms-7-1-1-1-2-1-1">Find an orthogonal diagonalization of <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.1.a"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-1" title="Copy heading and permalink for Item 7.2.5.1.a" aria-label="Copy heading and permalink for Item 7.2.5.1.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-1-1-1-2-2">
 <div class="para" id="sec-quadratic-forms-7-1-1-1-2-2-1">Evaluate the quadratic form <span class="process-math">\(q_A\left(\twovec11\right)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.1.b"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-2" title="Copy heading and permalink for Item 7.2.5.1.b" aria-label="Copy heading and permalink for Item 7.2.5.1.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-1-1-1-2-3">
 <div class="para" id="sec-quadratic-forms-7-1-1-1-2-3-1">Find the unit vector <span class="process-math">\(\uvec\)</span> for which <span class="process-math">\(q_A(\uvec)\)</span> is as large as possible.  What is the value of <span class="process-math">\(q_A(\uvec)\)</span> in this direction?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.1.c"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-3" title="Copy heading and permalink for Item 7.2.5.1.c" aria-label="Copy heading and permalink for Item 7.2.5.1.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-1-1-1-2-4">
 <div class="para" id="sec-quadratic-forms-7-1-1-1-2-4-1">Find the unit vector <span class="process-math">\(\uvec\)</span> for which <span class="process-math">\(q_A(\uvec)\)</span> is as small as possible.  What is the value of <span class="process-math">\(q_A(\uvec)\)</span> in this direction?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.1.d"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-4" title="Copy heading and permalink for Item 7.2.5.1.d" aria-label="Copy heading and permalink for Item 7.2.5.1.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1-2-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1785,17 +1779,17 @@ q\left(\twovec{x_1}{x_2}\right) =
 3x_1^2 - 4x_1x_2 + 6x_2^2.
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-2-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-2-1-1-2">
 <li id="sec-quadratic-forms-7-2-1-1-2-1">
 <div class="para" id="sec-quadratic-forms-7-2-1-1-2-1-1">Find a matrix <span class="process-math">\(A\)</span> such that <span class="process-math">\(q(\xvec) =
 \xvec^TA\xvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-2-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.2.a"><a tabindex="-1" href="#sec-quadratic-forms-7-2-1-1-2-1" title="Copy heading and permalink for Item 7.2.5.2.a" aria-label="Copy heading and permalink for Item 7.2.5.2.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-2-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-2-1-1-2-2">
 <div class="para" id="sec-quadratic-forms-7-2-1-1-2-2-1">Find the maximum and minimum values of <span class="process-math">\(q(\uvec)\)</span> among all unit vectors <span class="process-math">\(\uvec\)</span> and describe the directions in which they occur.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-2-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.2.b"><a tabindex="-1" href="#sec-quadratic-forms-7-2-1-1-2-2" title="Copy heading and permalink for Item 7.2.5.2.b" aria-label="Copy heading and permalink for Item 7.2.5.2.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-2-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1813,26 +1807,26 @@ A = \begin{bmatrix}
 \end{bmatrix}.
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-3-1-1-3">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-3-1-1-3">
 <li id="sec-quadratic-forms-7-3-1-1-3-1">
 <div class="para" id="sec-quadratic-forms-7-3-1-1-3-1-1">Find the covariance matrix <span class="process-math">\(C\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.3.a"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-1" title="Copy heading and permalink for Item 7.2.5.3.a" aria-label="Copy heading and permalink for Item 7.2.5.3.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-3-1-1-3-2">
 <div class="para" id="sec-quadratic-forms-7-3-1-1-3-2-1">What is the variance of the data projected onto the line defined by <span class="process-math">\(\uvec=\twovec{1/\sqrt{2}}{1/\sqrt{2}}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.3.b"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-2" title="Copy heading and permalink for Item 7.2.5.3.b" aria-label="Copy heading and permalink for Item 7.2.5.3.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-3-1-1-3-3">
 <div class="para" id="sec-quadratic-forms-7-3-1-1-3-3-1">What is the total variance?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.3.c"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-3" title="Copy heading and permalink for Item 7.2.5.3.c" aria-label="Copy heading and permalink for Item 7.2.5.3.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-3-1-1-3-4">
 <div class="para" id="sec-quadratic-forms-7-3-1-1-3-4-1">In which direction is the variance greatest and what is the variance in this direction?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.3.d"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-4" title="Copy heading and permalink for Item 7.2.5.3.d" aria-label="Copy heading and permalink for Item 7.2.5.3.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1-3-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1848,22 +1842,22 @@ A = \begin{bmatrix}
 \end{bmatrix}
 \text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-4-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-4-1-1-2">
 <li id="sec-quadratic-forms-7-4-1-1-2-1">
 <div class="para" id="sec-quadratic-forms-7-4-1-1-2-1-1">Find <span class="process-math">\(Q\)</span> and <span class="process-math">\(D\)</span> such that <span class="process-math">\(A=QDQ^T\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.4.a"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-1" title="Copy heading and permalink for Item 7.2.5.4.a" aria-label="Copy heading and permalink for Item 7.2.5.4.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-4-1-1-2-2">
 <div class="para" id="sec-quadratic-forms-7-4-1-1-2-2-1">Find the maximum and minimum values of <span class="process-math">\(q(\uvec) =
 \xvec^TA\xvec\)</span> among all unit vectors <span class="process-math">\(\uvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.4.b"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-2" title="Copy heading and permalink for Item 7.2.5.4.b" aria-label="Copy heading and permalink for Item 7.2.5.4.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-4-1-1-2-3">
 <div class="para" id="sec-quadratic-forms-7-4-1-1-2-3-1">Describe the direction in which the minimum value occurs. What can you say about the direction in which the maximum occurs?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.4.c"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-3" title="Copy heading and permalink for Item 7.2.5.4.c" aria-label="Copy heading and permalink for Item 7.2.5.4.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1875,22 +1869,22 @@ A = \begin{bmatrix}
 <div class="para">Consider the matrix <span class="process-math">\(B = \begin{bmatrix} -2 \amp 1 \\ 4 \amp -2 \\ 2 \amp -1 \\
 \end{bmatrix}\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-5-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-5-1-1-2">
 <li id="sec-quadratic-forms-7-5-1-1-2-1">
 <div class="para" id="sec-quadratic-forms-7-5-1-1-2-1-1">Find the matrix <span class="process-math">\(A\)</span> so that <span class="process-math">\(q\left(\twovec{x_1}{x_2}\right) = 
 \len{B\xvec}^2=q_A(\xvec)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.5.a"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-1" title="Copy heading and permalink for Item 7.2.5.5.a" aria-label="Copy heading and permalink for Item 7.2.5.5.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-5-1-1-2-2">
 <div class="para" id="sec-quadratic-forms-7-5-1-1-2-2-1">Find the maximum and minimum values of <span class="process-math">\(q(\uvec)\)</span> among all unit vectors <span class="process-math">\(\uvec\)</span> and describe the directions in which they occur.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.5.b"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-2" title="Copy heading and permalink for Item 7.2.5.5.b" aria-label="Copy heading and permalink for Item 7.2.5.5.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-5-1-1-2-3">
 <div class="para" id="sec-quadratic-forms-7-5-1-1-2-3-1">What does the minimum value of <span class="process-math">\(q(\uvec)\)</span> tell you about the matrix <span class="process-math">\(B\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.5.c"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-3" title="Copy heading and permalink for Item 7.2.5.5.c" aria-label="Copy heading and permalink for Item 7.2.5.5.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1906,21 +1900,21 @@ q\left(\threevec{x_1}{x_2}{x_3}\right) =
 7x_1^2 + 4x_2^2 + 7x_3^2 - 2x_1x_2 -4x_1x_3-2x_2x_3.
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-6-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-6-1-1-2">
 <li id="sec-quadratic-forms-7-6-1-1-2-1">
 <div class="para" id="sec-quadratic-forms-7-6-1-1-2-1-1">What can you say about the definiteness of the matrix <span class="process-math">\(A\)</span> that defines the quadratic form?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.6.a"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-1" title="Copy heading and permalink for Item 7.2.5.6.a" aria-label="Copy heading and permalink for Item 7.2.5.6.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-6-1-1-2-2">
 <div class="para" id="sec-quadratic-forms-7-6-1-1-2-2-1">Find a matrix <span class="process-math">\(Q\)</span> so that the change of coordinates <span class="process-math">\(\yvec = Q^T\xvec\)</span> transforms the quadratic form into one that has no cross terms.  Write the quadratic form in terms of <span class="process-math">\(\yvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.6.b"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-2" title="Copy heading and permalink for Item 7.2.5.6.b" aria-label="Copy heading and permalink for Item 7.2.5.6.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-6-1-1-2-3">
 <div class="para" id="sec-quadratic-forms-7-6-1-1-2-3-1">What are the maximum and minimum values for <span class="process-math">\(q(\uvec)\)</span> among all unit vectors <span class="process-math">\(\uvec\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.6.c"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-3" title="Copy heading and permalink for Item 7.2.5.6.c" aria-label="Copy heading and permalink for Item 7.2.5.6.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1930,21 +1924,21 @@ q\left(\threevec{x_1}{x_2}{x_3}\right) =
 <article class="exercise exercise-like" id="sec-quadratic-forms-7-7"><h3 class="heading"><span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-quadratic-forms-7-7-1-1">
 <div class="para">Explain why the following statements are true.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-7-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-7-1-1-1">
 <li id="sec-quadratic-forms-7-7-1-1-1-1">
 <div class="para" id="sec-quadratic-forms-7-7-1-1-1-1-1">Given any matrix <span class="process-math">\(B\text{,}\)</span> the matrix <span class="process-math">\(B^TB\)</span> is a symmetric, positive semidefinite matrix.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.7.a"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-1" title="Copy heading and permalink for Item 7.2.5.7.a" aria-label="Copy heading and permalink for Item 7.2.5.7.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-7-1-1-1-2">
 <div class="para" id="sec-quadratic-forms-7-7-1-1-1-2-1">If both <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> are symmetric, positive definite matrices, then <span class="process-math">\(A+B\)</span> is a symmetric, positive definite matrix.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.7.b"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-2" title="Copy heading and permalink for Item 7.2.5.7.b" aria-label="Copy heading and permalink for Item 7.2.5.7.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-7-1-1-1-3">
 <div class="para" id="sec-quadratic-forms-7-7-1-1-1-3-1">If <span class="process-math">\(A\)</span> is a symmetric, invertible, positive definite matrix, then <span class="process-math">\(A^{-1}\)</span> is also.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.7.c"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-3" title="Copy heading and permalink for Item 7.2.5.7.c" aria-label="Copy heading and permalink for Item 7.2.5.7.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1954,31 +1948,31 @@ q\left(\threevec{x_1}{x_2}{x_3}\right) =
 <article class="exercise exercise-like" id="sec-quadratic-forms-7-8"><h3 class="heading"><span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-quadratic-forms-7-8-1-1">
 <div class="para">Determine whether the following statements are true or false and explain your reasoning.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-8-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-8-1-1-1">
 <li id="sec-quadratic-forms-7-8-1-1-1-1">
 <div class="para" id="sec-quadratic-forms-7-8-1-1-1-1-1">If <span class="process-math">\(A\)</span> is an indefinite matrix, we can’t know whether it is positive definite or not.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.8.a"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-1" title="Copy heading and permalink for Item 7.2.5.8.a" aria-label="Copy heading and permalink for Item 7.2.5.8.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-8-1-1-1-2">
 <div class="para" id="sec-quadratic-forms-7-8-1-1-1-2-1">If the smallest eigenvalue of <span class="process-math">\(A\)</span> is 3, then <span class="process-math">\(A\)</span> is positive definite.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.8.b"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-2" title="Copy heading and permalink for Item 7.2.5.8.b" aria-label="Copy heading and permalink for Item 7.2.5.8.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-8-1-1-1-3">
 <div class="para" id="sec-quadratic-forms-7-8-1-1-1-3-1">If <span class="process-math">\(C\)</span> is the covariance matrix associated with a dataset, then <span class="process-math">\(C\)</span> is positive semidefinite.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.8.c"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-3" title="Copy heading and permalink for Item 7.2.5.8.c" aria-label="Copy heading and permalink for Item 7.2.5.8.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-8-1-1-1-4">
 <div class="para" id="sec-quadratic-forms-7-8-1-1-1-4-1">If <span class="process-math">\(A\)</span> is a symmetric <span class="process-math">\(2\times2\)</span> matrix and the maximum and minimum values of <span class="process-math">\(q_A(\uvec)\)</span> occur at <span class="process-math">\(\twovec10\)</span> and <span class="process-math">\(\twovec01\text{,}\)</span> then <span class="process-math">\(A\)</span> is diagonal.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.8.d"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-4" title="Copy heading and permalink for Item 7.2.5.8.d" aria-label="Copy heading and permalink for Item 7.2.5.8.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-8-1-1-1-5">
 <div class="para" id="sec-quadratic-forms-7-8-1-1-1-5-1">If <span class="process-math">\(A\)</span> is negative definite and <span class="process-math">\(Q\)</span> is an orthogonal matrix with <span class="process-math">\(B = QAQ^T\text{,}\)</span> then <span class="process-math">\(B\)</span> is negative definite.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.8.e"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-5" title="Copy heading and permalink for Item 7.2.5.8.e" aria-label="Copy heading and permalink for Item 7.2.5.8.e">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item e"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1-1-5" title="Copy heading and permalink for Item e" aria-label="Copy heading and permalink for Item e">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1988,18 +1982,18 @@ q\left(\threevec{x_1}{x_2}{x_3}\right) =
 <article class="exercise exercise-like" id="sec-quadratic-forms-7-9"><h3 class="heading"><span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-quadratic-forms-7-9-1-1">
 <div class="para">Determine the critical points for each of the following functions.  At each critical point, determine the Hessian <span class="process-math">\(H\text{,}\)</span> describe the definiteness of <span class="process-math">\(H\text{,}\)</span> and determine whether the critical point is a local maximum or minimum.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-9-1-1-3">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-9-1-1-3">
 <li id="sec-quadratic-forms-7-9-1-1-3-1">
 <div class="para" id="sec-quadratic-forms-7-9-1-1-3-1-1">
 <span class="process-math">\(f(x,y) = xy + \frac2x + \frac2y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-9-1-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.9.a"><a tabindex="-1" href="#sec-quadratic-forms-7-9-1-1-3-1" title="Copy heading and permalink for Item 7.2.5.9.a" aria-label="Copy heading and permalink for Item 7.2.5.9.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-9-1-1-3-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-9-1-1-3-2">
 <div class="para" id="sec-quadratic-forms-7-9-1-1-3-2-1">
 <span class="process-math">\(f(x,y) = x^4 + y^4 - 4xy\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-9-1-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.9.b"><a tabindex="-1" href="#sec-quadratic-forms-7-9-1-1-3-2" title="Copy heading and permalink for Item 7.2.5.9.b" aria-label="Copy heading and permalink for Item 7.2.5.9.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-9-1-1-3-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-9-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2011,21 +2005,21 @@ q\left(\threevec{x_1}{x_2}{x_3}\right) =
 <div class="para">Consider the function <span class="process-math">\(f(x,y,z) = x^4 + y^4 +z^4 -
 4xyz\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-quadratic-forms-7-10-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-quadratic-forms-7-10-1-1-2">
 <li id="sec-quadratic-forms-7-10-1-1-2-1">
 <div class="para" id="sec-quadratic-forms-7-10-1-1-2-1-1">Show that <span class="process-math">\(f\)</span> has a critical point at <span class="process-math">\((-1,1,-1)\)</span> and construct the Hessian <span class="process-math">\(H\)</span> at that point.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.10.a"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-1" title="Copy heading and permalink for Item 7.2.5.10.a" aria-label="Copy heading and permalink for Item 7.2.5.10.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-10-1-1-2-2">
 <div class="para" id="sec-quadratic-forms-7-10-1-1-2-2-1">Find the eigenvalues of <span class="process-math">\(H\text{.}\)</span>  Is this a definite matrix of some kind?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.10.b"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-2" title="Copy heading and permalink for Item 7.2.5.10.b" aria-label="Copy heading and permalink for Item 7.2.5.10.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-quadratic-forms-7-10-1-1-2-3">
 <div class="para" id="sec-quadratic-forms-7-10-1-1-2-3-1">What does this imply about whether <span class="process-math">\((-1,1,-1)\)</span> is a local maximum or minimum?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.2.5.10.c"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-3" title="Copy heading and permalink for Item 7.2.5.10.c" aria-label="Copy heading and permalink for Item 7.2.5.10.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-quadratic-forms-7-10-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2040,7 +2034,7 @@ q\left(\threevec{x_1}{x_2}{x_3}\right) =
 </div></main>
 </div>
 <div id="ptx-page-footer" class="ptx-page-footer">
-<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
 </div>
 <script>diagcess.Base.init()</script>
 </body>

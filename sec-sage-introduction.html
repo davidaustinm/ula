@@ -17,9 +17,15 @@
 <title>Computation with Sage</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
 <link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
-<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-2 { system: extends decimal; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-3 { system: extends decimal; prefix: ''; suffix: '.. '; }
+@counter-style ptx-marker-4 { system: extends lower-roman; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-0 { system: extends lower-alpha; prefix: '('; suffix: ') '; }
+</style>
 <script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
 startMathJax({
 hasWebworkReps: false,
@@ -28,7 +34,7 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta property="og:type" content="book">
 <meta name="twitter:title" content="Understanding Linear Algebra">
@@ -37,8 +43,8 @@ lang: "en-US",
 <meta name="twitter:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta property="og:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.48"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.48"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -49,25 +55,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.2.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.18d8728f6d56e11d.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.b388362b5f43738a.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
-<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.8086b62682b271d1.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script><script>// Make *any* div with class 'sagecell-sage' an executable Sage cell
 // Their results will be linked, only within language type
@@ -627,7 +621,7 @@ sagecell.makeSagecell({
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-sage-introduction-3-2-1-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-3-2-1-2">
-<div class="para" id="sec-sage-introduction-3-2-1-2-1">You may also go to <a class="external" href="https://cocalc.com" target="_blank"><code class="code-inline tex2jax_ignore">cocalc.com</code></a>, sign up for an account, open a new project, and create a “Sage worksheet.” Once inside the worksheet, you may enter commands as shown here, and evaluate them by pressing <em class="emphasis">Enter</em> on your keyboard while holding down the <em class="emphasis">Shift</em> key.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-3-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-sage-introduction-3-2-1-2-1">You may also go to <a class="external" href="https://cocalc.ai" target="_blank"><code class="code-inline tex2jax_ignore">cocalc.ai</code></a>, sign up for an account, open a new project, and create a “Sage worksheet.” Once inside the worksheet, you may enter commands as shown here, and evaluate them by pressing <em class="emphasis">Enter</em> on your keyboard while holding down the <em class="emphasis">Shift</em> key.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-3-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#sec-sage-introduction-3-2-1-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
 </li>
@@ -642,10 +636,10 @@ sagecell.makeSagecell({
 <div class="para" id="sec-sage-introduction-3-3">Throughout the text, we will introduce new Sage commands that allow us to explore linear algebraic concepts.  These commands are collected and summarized in the reference found in <a href="app-sage-reference.html" class="internal" title="Appendix A: Sage Reference">Appendix A</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="activity project-like" id="sec-sage-introduction-3-4"><h3 class="heading">
-<span class="type">Activity</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.1</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Basic Sage commands.</span>
+<span class="type">Activity</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Basic Sage commands.</span>
 </h3>
 <div class="para logical" id="sec-sage-introduction-3-4-2-1">
-<ol class="lower-alpha ol-marker-1" id="sec-sage-introduction-3-4-2-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-sage-introduction-3-4-2-1-1">
 <li id="sec-sage-introduction-3-4-2-1-1-1">
 <div class="para logical" id="sec-sage-introduction-3-4-2-1-1-1-1">
 <div class="para">Sage uses the standard operators +, -, *, /, and ^ for the usual arithmetic operations.  By entering text in the cell below, ask Sage to evaluate</div>
@@ -786,10 +780,10 @@ matrix([ [-1, 0, 2, 7],
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-4-11" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="activity project-like" id="sec-sage-introduction-4-12"><h3 class="heading">
-<span class="type">Activity</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.2</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using Sage to find row reduced echelon matrices.</span>
+<span class="type">Activity</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Using Sage to find row reduced echelon matrices.</span>
 </h3>
 <div class="para logical" id="sec-sage-introduction-4-12-2-1">
-<ol class="lower-alpha ol-marker-1" id="sec-sage-introduction-4-12-2-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-sage-introduction-4-12-2-1-1">
 <li id="li-example-rref">
 <div class="para logical" id="li-example-rref-1">
 <div class="para">Enter the following matrix into Sage.</div>
@@ -984,7 +978,7 @@ A.rref()
 <div class="para" id="sec-sage-introduction-4-17">If we trace through the steps in the Gaussian elimination algorithm carefully, we see that this is a general principle, which we now state.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-4-17" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="proposition theorem-like" id="principle-augmentation-principle"><h3 class="heading">
-<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.3</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Augmentation Principle.</span>
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Augmentation Principle.</span>
 </h3>
 <div class="para" id="principle-augmentation-principle-2">If matrix <span class="process-math">\(B\)</span> is an augmentation of matrix <span class="process-math">\(A\text{,}\)</span> then the reduced row echelon form of <span class="process-math">\(B\)</span> is an augmentation of the reduced row echelon form of <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#principle-augmentation-principle-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1128,11 +1122,11 @@ x \amp {}+{} \amp 2y \amp {}-{} \amp z \amp {}={} \amp 1 \\
 <article class="exercise exercise-like" id="sec-sage-introduction-7-2"><h3 class="heading"><span class="codenumber">2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-sage-introduction-7-2-1-1">
 <div class="para">Shown below are some traffic patterns in the downtown area of a large city.  The figures give the number of cars per hour traveling along each road.  Any car that drives into an intersection must also leave the intersection.  This means that the number of cars entering an intersection in an hour is equal to the number of cars leaving the intersection.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-sage-introduction-7-2-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-sage-introduction-7-2-1-1-1">
 <li id="sec-sage-introduction-7-2-1-1-1-1">
 <div class="para logical" id="sec-sage-introduction-7-2-1-1-1-1-1">
 <div class="para">Let’s begin with the following traffic pattern.</div>
-<ol class="lower-roman" id="sec-sage-introduction-7-2-1-1-1-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-0;" id="sec-sage-introduction-7-2-1-1-1-1-1-1">
 <li id="sec-sage-introduction-7-2-1-1-1-1-1-1-1">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-1-1-1-1-1">How many cars per hour enter the upper left intersection?  How many cars per hour leave this intersection?  Use this to form a linear equation in the variables <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> <span class="process-math">\(z\text{,}\)</span> and <span class="process-math">\(w\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1229,7 +1223,7 @@ x \amp {}+{} \amp 2y \amp {}-{} \amp z \amp {}={} \amp 1 \\
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="sec-sage-introduction-7-2-1-1-1-1-1-1-1-2-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="sec-sage-introduction-7-2-1-1-1-1-1-1-1-2-2-description" style="width: 114.29%; margin-left: -7.14%;">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-1-1-1-1-2-2-2-1">A representation of the traffic flow on a number of intersecting streets.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-1-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-1-1-1-1-2-2-2-2">There are two parallel one-way streets on which traffic moves from left to right.  Both of these streets are divided into three sections.  Along the top street, the traffic flow, expressed in cars per hour, on these sections is <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(100\text{,}\)</span> and <span class="process-math">\(260\text{,}\)</span> reading from left to right.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-1-2-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1243,24 +1237,24 @@ x \amp {}+{} \amp 2y \amp {}-{} \amp z \amp {}={} \amp 1 \\
 </div></details>
 </div>
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A set of intersecting streets along with a measure of the rate of traffic flow on each street.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.5"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-1-2" title="Copy heading and permalink for Figure 1.3.5" aria-label="Copy heading and permalink for Figure 1.3.5">🔗</a></div></figcaption>
-</figure><div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.2.a.i"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-1" title="Copy heading and permalink for Item 1.3.5.2.a.i" aria-label="Copy heading and permalink for Item 1.3.5.2.a.i">🔗</a></div>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Item a.a"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-1" title="Copy heading and permalink for Item a.a" aria-label="Copy heading and permalink for Item a.a">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-2-1-1-1-1-1-1-2">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-1-1-1-2-1">Form three more linear equations from the other three intersections to form a linear system having four equations in four variables.  Then use Sage to find the solution space to this system.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-sage-introduction-7-2-1-1-1-1-1-1-2-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.2.a.ii"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-2" title="Copy heading and permalink for Item 1.3.5.2.a.ii" aria-label="Copy heading and permalink for Item 1.3.5.2.a.ii">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a.b"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-2" title="Copy heading and permalink for Item a.b" aria-label="Copy heading and permalink for Item a.b">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-2-1-1-1-1-1-1-3">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-1-1-1-3-1">Is there exactly one solution or infinitely many solutions?  Explain why you would expect this given the information provided.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.2.a.iii"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-3" title="Copy heading and permalink for Item 1.3.5.2.a.iii" aria-label="Copy heading and permalink for Item 1.3.5.2.a.iii">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a.c"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1-1-3" title="Copy heading and permalink for Item a.c" aria-label="Copy heading and permalink for Item a.c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.2.a"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1" title="Copy heading and permalink for Item 1.3.5.2.a" aria-label="Copy heading and permalink for Item 1.3.5.2.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-2-1-1-1-2">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-2-1">Another traffic pattern is shown below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1358,7 +1352,7 @@ x \amp {}+{} \amp 2y \amp {}-{} \amp z \amp {}={} \amp 1 \\
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="sec-sage-introduction-7-2-1-1-1-2-2-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="sec-sage-introduction-7-2-1-1-1-2-2-2-description" style="width: 114.29%; margin-left: -7.14%;">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-2-2-2-2-1">A representation of the traffic flow on a number of intersecting streets.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-2-2-2-2-2">There are two parallel one-way streets on which traffic moves from left to right.  Both of these streets are divided into three sections.  Along the top street, the traffic flow, expressed in cars per hour, on these sections is <span class="process-math">\(650\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(580\text{,}\)</span> reading from left to right.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-2-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1374,28 +1368,28 @@ x \amp {}+{} \amp 2y \amp {}-{} \amp z \amp {}={} \amp 1 \\
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.3.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Another set of intersecting streets along with a measure of the rate of traffic flow on each street.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.3.6"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-2" title="Copy heading and permalink for Figure 1.3.6" aria-label="Copy heading and permalink for Figure 1.3.6">🔗</a></div></figcaption>
 </figure>
 <div class="para logical" id="sec-sage-introduction-7-2-1-1-1-2-3">
-<ol class="lower-roman" id="sec-sage-introduction-7-2-1-1-1-2-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-0;" id="sec-sage-introduction-7-2-1-1-1-2-3-1">
 <li id="sec-sage-introduction-7-2-1-1-1-2-3-1-1">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-2-3-1-1-1">Once again, write a linear system for the quantities <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> <span class="process-math">\(z\text{,}\)</span> and <span class="process-math">\(w\)</span> and solve the system using the Sage cell below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-sage-introduction-7-2-1-1-1-2-3-1-1-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.2.b.i"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-1" title="Copy heading and permalink for Item 1.3.5.2.b.i" aria-label="Copy heading and permalink for Item 1.3.5.2.b.i">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.a"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-1" title="Copy heading and permalink for Item b.a" aria-label="Copy heading and permalink for Item b.a">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-2-1-1-1-2-3-1-2">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-2-3-1-2-1">What can you say about the solution of this linear system?  Is there exactly one solution or infinitely many solutions?  Explain why you would expect this given the information provided.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.2.b.ii"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-2" title="Copy heading and permalink for Item 1.3.5.2.b.ii" aria-label="Copy heading and permalink for Item 1.3.5.2.b.ii">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.b"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-2" title="Copy heading and permalink for Item b.b" aria-label="Copy heading and permalink for Item b.b">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-2-1-1-1-2-3-1-3">
 <div class="para" id="sec-sage-introduction-7-2-1-1-1-2-3-1-3-1">What is the smallest possible amount of traffic flowing through <span class="process-math">\(x\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.2.b.iii"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-3" title="Copy heading and permalink for Item 1.3.5.2.b.iii" aria-label="Copy heading and permalink for Item 1.3.5.2.b.iii">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.c"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3-1-3" title="Copy heading and permalink for Item b.c" aria-label="Copy heading and permalink for Item b.c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.2.b"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2" title="Copy heading and permalink for Item 1.3.5.2.b" aria-label="Copy heading and permalink for Item 1.3.5.2.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1499,7 +1493,7 @@ T_6\)</span> be the temperatures at the six nodes inside the plate as shown belo
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="sec-sage-introduction-7-3-1-2-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="sec-sage-introduction-7-3-1-2-2-description" style="width: 145.45%; margin-left: -22.73%;">
 <div class="para" id="sec-sage-introduction-7-3-1-2-2-2-1">This diagram shows a rectangle that represents a thin two-dimensional plate.  There are three equally spaced vertical lines extending through the plate and two equally spaced horizontal lines.  The temperature at locations where the horizontal and vertical lines intersect the rectangle are described as follows.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-3-1-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <div class="para" id="sec-sage-introduction-7-3-1-2-2-2-2">Along the top of the rectangle, the three temperatures are <span class="process-math">\(15\text{,}\)</span> <span class="process-math">\(20\text{,}\)</span> and <span class="process-math">\(25\text{,}\)</span> reading from left to right.  Along the bottom, the temperatures are <span class="process-math">\(10\text{,}\)</span> <span class="process-math">\(20\text{,}\)</span> and <span class="process-math">\(30\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-3-1-2-2-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1545,18 +1539,18 @@ A.rref().numerical_approx(digits=4)
 </div> 
 <div class="para logical" id="sec-sage-introduction-7-4-1-2">
 <div class="para">Suppose you work at a company that makes model rocket motors.  When you come into work one morning, you learn that yesterday’s first shift made a perfect batch of fuel.  The second shift, however, misread the recipe and used 50% charcoal, 20% potassium nitrate and 30% sulfur.  Then the two batches were mixed together.  A chemical analysis shows that there are 100.3 pounds of charcoal in the mixture and 46.9 pounds of potassium nitrate.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-sage-introduction-7-4-1-2-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-sage-introduction-7-4-1-2-1">
 <li id="sec-sage-introduction-7-4-1-2-1-1">
 <div class="para" id="sec-sage-introduction-7-4-1-2-1-1-1">Assuming the first shift produced <span class="process-math">\(x\)</span> pounds of fuel and the second <span class="process-math">\(y\)</span> pounds, set up a linear system in terms of <span class="process-math">\(x\)</span> and <span class="process-math">\(y\text{.}\)</span>  How many pounds of fuel did the first shift produce and how many did the second shift produce?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-4-1-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-sage-introduction-7-4-1-2-1-1-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.4.a"><a tabindex="-1" href="#sec-sage-introduction-7-4-1-2-1-1" title="Copy heading and permalink for Item 1.3.5.4.a" aria-label="Copy heading and permalink for Item 1.3.5.4.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-sage-introduction-7-4-1-2-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-4-1-2-1-2">
 <div class="para" id="sec-sage-introduction-7-4-1-2-1-2-1">How much sulfur would you expect to find in the mixture?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-4-1-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.4.b"><a tabindex="-1" href="#sec-sage-introduction-7-4-1-2-1-2" title="Copy heading and permalink for Item 1.3.5.4.b" aria-label="Copy heading and permalink for Item 1.3.5.4.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-sage-introduction-7-4-1-2-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-4-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1566,7 +1560,7 @@ A.rref().numerical_approx(digits=4)
 <article class="exercise exercise-like" id="sec-sage-introduction-7-5"><h3 class="heading"><span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-sage-introduction-7-5-1-1">
 <div class="para">This exercise is about balancing chemical reactions.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-sage-introduction-7-5-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-sage-introduction-7-5-1-1-1">
 <li id="sec-sage-introduction-7-5-1-1-1-1">
 <div class="para logical" id="sec-sage-introduction-7-5-1-1-1-1-1">
 <div class="para">Chemists denote a molecule of water as <span class="process-math">\(\text{H}_2\text{O}\text{,}\)</span> which means it is composed of two atoms of hydrogen (H) and one atom of oxygen (O). The process by which hydrogen burns is described by the chemical reaction</div>
@@ -1580,33 +1574,33 @@ z\thinspace \text{H}_2\text{O}
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="sec-sage-introduction-7-5-1-1-1-1-2">
-<ol class="decimal ol-marker-2" id="sec-sage-introduction-7-5-1-1-1-1-2-1">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-sage-introduction-7-5-1-1-1-1-2-1">
 <li id="sec-sage-introduction-7-5-1-1-1-1-2-1-1">
 <div class="para" id="sec-sage-introduction-7-5-1-1-1-1-2-1-1-1">In terms of <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(z\text{,}\)</span> how many hydrogen atoms are there before the reaction?  How many hydrogen atoms are there after the reaction?  Find a linear equation in <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(z\)</span> by equating these quantities.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.5.a.1"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-1" title="Copy heading and permalink for Item 1.3.5.5.a.1" aria-label="Copy heading and permalink for Item 1.3.5.5.a.1">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a.1"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-1" title="Copy heading and permalink for Item a.1" aria-label="Copy heading and permalink for Item a.1">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-5-1-1-1-1-2-1-2">
 <div class="para" id="sec-sage-introduction-7-5-1-1-1-1-2-1-2-1">Find a second linear equation in <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(z\)</span> by equating the number of oxygen atoms before and after the reaction.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.5.a.2"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-2" title="Copy heading and permalink for Item 1.3.5.5.a.2" aria-label="Copy heading and permalink for Item 1.3.5.5.a.2">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a.2"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-2" title="Copy heading and permalink for Item a.2" aria-label="Copy heading and permalink for Item a.2">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-5-1-1-1-1-2-1-3">
 <div class="para" id="sec-sage-introduction-7-5-1-1-1-1-2-1-3-1">Find the solutions of this linear system. Why are there infinitely many solutions?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-sage-introduction-7-5-1-1-1-1-2-1-3-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.5.a.3"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-3" title="Copy heading and permalink for Item 1.3.5.5.a.3" aria-label="Copy heading and permalink for Item 1.3.5.5.a.3">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a.3"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-3" title="Copy heading and permalink for Item a.3" aria-label="Copy heading and permalink for Item a.3">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-5-1-1-1-1-2-1-4">
 <div class="para" id="sec-sage-introduction-7-5-1-1-1-1-2-1-4-1">In this chemical setting, <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(z\)</span> should be positive integers.  Find the solution where <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(z\)</span> are the smallest possible positive integers.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.5.a.4"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-4" title="Copy heading and permalink for Item 1.3.5.5.a.4" aria-label="Copy heading and permalink for Item 1.3.5.5.a.4">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a.4"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2-1-4" title="Copy heading and permalink for Item a.4" aria-label="Copy heading and permalink for Item a.4">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.5.a"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1" title="Copy heading and permalink for Item 1.3.5.5.a" aria-label="Copy heading and permalink for Item 1.3.5.5.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-5-1-1-1-2">
 <div class="para logical" id="sec-sage-introduction-7-5-1-1-1-2-1">
@@ -1626,7 +1620,7 @@ x_6\thinspace \text{H}_2\text{S}\text{O}_4.
 </div>
 <div id="sec-sage-introduction-7-5-1-1-1-2-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.5.b"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-2" title="Copy heading and permalink for Item 1.3.5.5.b" aria-label="Copy heading and permalink for Item 1.3.5.5.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1651,7 +1645,7 @@ x_6\thinspace \text{H}_2\text{S}\text{O}_4.
 \end{equation*}
 </div>
 <div class="para">Most of the time, this is not a problem.  However, when we perform millions or even billions of arithmetic operations, the error in these approximations starts to accumulate and can lead to results that are wildly inaccurate.  Here are two examples demonstrating this.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-sage-introduction-7-6-1-2-3">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-sage-introduction-7-6-1-2-3">
 <li id="sec-sage-introduction-7-6-1-2-3-1">
 <div class="para logical" id="sec-sage-introduction-7-6-1-2-3-1-1">
 <div class="para">Let’s first see an example showing that computer arithmetic really is an approximation.  First, consider the linear system</div>
@@ -1700,7 +1694,7 @@ RealNumber = R
 </script></div>
 <div class="para" id="sec-sage-introduction-7-6-1-2-3-1-5">What does Sage give for the solution now?  Compare this to the exact solution that you found previously.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-6-1-2-3-1-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.6.a"><a tabindex="-1" href="#sec-sage-introduction-7-6-1-2-3-1" title="Copy heading and permalink for Item 1.3.5.6.a" aria-label="Copy heading and permalink for Item 1.3.5.6.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-sage-introduction-7-6-1-2-3-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-sage-introduction-7-6-1-2-3-2">
 <div class="para logical" id="sec-sage-introduction-7-6-1-2-3-2-1">
@@ -1735,7 +1729,7 @@ x \amp {}+{} 1.001\amp y \amp {}={} \amp 2.001 \\
 </script></div>
 <div class="para" id="sec-sage-introduction-7-6-1-2-3-2-5">Notice how a small error in one of the entries in the linear system leads to a solution that has a dramatically large error.  Fortunately, this is an issue that has been well studied, and there are techniques that mitigate this type of behavior.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-6-1-2-3-2-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 1.3.5.6.b"><a tabindex="-1" href="#sec-sage-introduction-7-6-1-2-3-2" title="Copy heading and permalink for Item 1.3.5.6.b" aria-label="Copy heading and permalink for Item 1.3.5.6.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-sage-introduction-7-6-1-2-3-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-sage-introduction-7-6-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1750,7 +1744,7 @@ x \amp {}+{} 1.001\amp y \amp {}={} \amp 2.001 \\
 </div></main>
 </div>
 <div id="ptx-page-footer" class="ptx-page-footer">
-<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
 </div>
 <script>diagcess.Base.init()</script>
 </body>

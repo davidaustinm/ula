@@ -17,9 +17,15 @@
 <title>The dot product</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
 <link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
-<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-2 { system: extends decimal; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-3 { system: extends decimal; prefix: ''; suffix: '.. '; }
+@counter-style ptx-marker-4 { system: extends lower-roman; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-0 { system: extends lower-alpha; prefix: '('; suffix: ') '; }
+</style>
 <script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
 startMathJax({
 hasWebworkReps: false,
@@ -28,7 +34,7 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta property="og:type" content="book">
 <meta name="twitter:title" content="Understanding Linear Algebra">
@@ -37,8 +43,8 @@ lang: "en-US",
 <meta name="twitter:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta property="og:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.48"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.48"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -49,25 +55,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.2.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.18d8728f6d56e11d.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.b388362b5f43738a.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
-<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.8086b62682b271d1.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script><script>// Make *any* div with class 'sagecell-sage' an executable Sage cell
 // Their results will be linked, only within language type
@@ -970,7 +964,7 @@ c_2\vvec_2\cdot\wvec\text{.}
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-dot-length-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-dot-length-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-dot-length-2-2-1">The vector <span class="process-math">\(\vvec=\twovec32\)</span> shown against a <span class="process-math">\(1\times1\)</span> coordinate grid and set of axes.  From the tip of the vector at the point <span class="process-math">\((3,2)\text{,}\)</span> there is a vertical line segment drawn to the horizontal axis and a horizontal line segment drawn to the vertical axis.  Along with the coordinate axes, these line segments form two right triangles whose legs have length <span class="process-math">\(3\)</span> and <span class="process-math">\(2\)</span> and whose shared hypotenuse is the vector <span class="process-math">\(\vvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-dot-length-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1088,7 +1082,7 @@ c_2\vvec_2\cdot\wvec\text{.}
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-dot-angle-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-dot-angle-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-dot-angle-2-2-1">Two vectors <span class="process-math">\(\vvec\)</span> and <span class="process-math">\(\wvec\)</span> are shown along with the angle <span class="process-math">\(\theta\)</span> between them.  Between the tips of the two vectors is drawn the vector <span class="process-math">\(\wvec-\vvec\text{.}\)</span>  The three vectors form a triangle with <span class="process-math">\(\theta\)</span> being an interior angle whose opposite side is formed by <span class="process-math">\(\wvec-\vvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-dot-angle-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1144,7 +1138,7 @@ c_2\vvec_2\cdot\wvec\text{.}
 <span class="type">Activity</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.1.7</span><span class="period heading-divison-mark heading-divison-mark__period">.</span>
 </h3>
 <div class="para logical" id="sec-dot-product-4-14-1-1">
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-4-14-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-4-14-1-1-1">
 <li id="sec-dot-product-4-14-1-1-1-1">
 <div class="para" id="sec-dot-product-4-14-1-1-1-1-1">Sketch the vectors <span class="process-math">\(\vvec=\twovec32\)</span> and <span class="process-math">\(\wvec=\twovec{-1}3\)</span> using <a href="sec-dot-product.html#fig-dot-empty" class="xref" data-knowl="./knowl/xref/fig-dot-empty.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.1.8">Figure 6.1.8</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-4-14-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1241,7 +1235,7 @@ c_2\vvec_2\cdot\wvec\text{.}
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-dot-empty-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-dot-empty-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-dot-empty-2-2-1">A <span class="process-math">\(1\times1\)</span> standard coordinate grid and set of coordinate axes.  The horizontal and vertical ranges both run from <span class="process-math">\(-4\)</span> to <span class="process-math">\(4\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-dot-empty-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1411,7 +1405,7 @@ c_2\vvec_2\cdot\wvec\text{.}
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-similar-vectors-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-similar-vectors-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-similar-vectors-2-2-1">Three vectors <span class="process-math">\(\vvec=\twovec31\text{,}\)</span> <span class="process-math">\(\wvec=\twovec32\text{,}\)</span> and <span class="process-math">\(\uvec=\twovec{-2}3\)</span> are shown against a standard coordinate grid and axes.  The vectors <span class="process-math">\(\vvec\)</span> and <span class="process-math">\(\wvec\)</span> point in nearly the same direction while <span class="process-math">\(\uvec\)</span> points in a very different direction.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-similar-vectors-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1423,7 +1417,7 @@ c_2\vvec_2\cdot\wvec\text{.}
 </h3>
 <div class="para logical" id="sec-dot-product-4-20-1-1">
 <div class="para">This activity explores two further uses of the dot product beginning with the similarity of vectors.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-4-20-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-4-20-1-1-1">
 <li id="sec-dot-product-4-20-1-1-1-1">
 <div class="para" id="sec-dot-product-4-20-1-1-1-1-1">Our first task is to assess the similarity between various Wikipedia articles by forming vectors from each of five articles.  In particular, one may download the text from a Wikipedia article, remove common words, such as “the” and “and”, count the number of times the remaining words appear in the article, and represent these counts in a vector.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-4-20-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1435,7 +1429,7 @@ events.head(int(10))
 <div class="para" id="sec-dot-product-4-20-1-1-1-1-4">For each of the five articles, we obtain 604-dimensional vectors, which are named <code class="code-inline tex2jax_ignore">veterans</code>, <code class="code-inline tex2jax_ignore">memorial</code>, <code class="code-inline tex2jax_ignore">labor</code>, <code class="code-inline tex2jax_ignore">golden</code>, and <code class="code-inline tex2jax_ignore">super</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-4-20-1-1-1-1-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="sec-dot-product-4-20-1-1-1-1-5">
-<ol class="decimal ol-marker-2" id="sec-dot-product-4-20-1-1-1-1-5-1">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-dot-product-4-20-1-1-1-1-5-1">
 <li id="sec-dot-product-4-20-1-1-1-1-5-1-1">
 <div class="para" id="sec-dot-product-4-20-1-1-1-1-5-1-1-1">Suppose that two articles have no words in common.  What is the value of the dot product between their corresponding vectors?  What does this say about the angle between these vectors?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-4-20-1-1-1-1-5-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1470,7 +1464,7 @@ events.head(int(10))
 </script></div>
 <div class="para logical" id="sec-dot-product-4-20-1-1-1-2-3">
 <div class="para">Even though one stock has a higher value than the other, the two appear to be related since they seem to rise and fall at roughly similar ways.  We often say that they are <em class="emphasis">correlated</em>, and we would like to measure the degree to which they are correlated.</div>
-<ol class="decimal ol-marker-2" id="sec-dot-product-4-20-1-1-1-2-3-2">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-dot-product-4-20-1-1-1-2-3-2">
 <li id="sec-dot-product-4-20-1-1-1-2-3-2-1">
 <div class="para" id="sec-dot-product-4-20-1-1-1-2-3-2-1-1">In order to compare the ways in which they rise and fall, we will first <em class="emphasis">demean</em> the time series;  that is, for each time series, we will subtract its average value to obtain a new time series.  There is a command, <code class="code-inline tex2jax_ignore">demean(s)</code>, that returns the demeaned time series of <code class="code-inline tex2jax_ignore">s</code>.  Use the Sage cell below to demean the series <span class="process-math">\(\svec_1\)</span> and <span class="process-math">\(\svec_2\)</span> and plot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-4-20-1-1-1-2-3-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1749,7 +1743,7 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clusters-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clusters-2-description" style="width: 100%; margin-left: 0%;">
 <div class="para" id="fig-clusters-2-2-1">A scatter plot of <span class="process-math">\(177\)</span> two dimensional data points.  While the points appear to be somewhat randomly scattered throughout the plane, there are subsets of points that are close to one another and that seem to form clusters.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-clusters-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1772,7 +1766,7 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 \frac1n\left(\vvec_1+\vvec_2+\ldots+\vvec_n\right).
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-5-7-1-1-4">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-5-7-1-1-4">
 <li id="sec-dot-product-5-7-1-1-4-1">
 <div class="para logical" id="sec-dot-product-5-7-1-1-4-1-1">
 <div class="para">Find the centroid of the vectors</div>
@@ -1879,7 +1873,7 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-centroid-plot-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-centroid-plot-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-centroid-plot-2-2-1">A <span class="process-math">\(1\times1\)</span> standard coordinate grid and set of axes.  The horizontal and vertical ranges both extend from <span class="process-math">\(-1\)</span> to <span class="process-math">\(5\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-centroid-plot-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1997,7 +1991,7 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clustering-ex-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clustering-ex-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-clustering-ex-2-2-1">A <span class="process-math">\(1\times1\)</span> coordinate grid and set of axes that contain four data points corresponding to the vectors <span class="process-math">\(\vvec_1=\twovec{-2}1\text{,}\)</span> <span class="process-math">\(\vvec_2=\twovec11\text{,}\)</span> <span class="process-math">\(\vvec_3=\twovec12\text{,}\)</span> and <span class="process-math">\(\vvec_4=\twovec32\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-clustering-ex-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -2111,7 +2105,7 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clustering-ex-2-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clustering-ex-2-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-clustering-ex-2-2-2-1">A <span class="process-math">\(1\times1\)</span> coordinate grid and set of axes that contain four data points corresponding to the vectors <span class="process-math">\(\vvec_1=\twovec{-2}1\text{,}\)</span> <span class="process-math">\(\vvec_2=\twovec11\text{,}\)</span> <span class="process-math">\(\vvec_3=\twovec12\text{,}\)</span> and <span class="process-math">\(\vvec_4=\twovec32\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-clustering-ex-2-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -2218,7 +2212,7 @@ series_plot(ds1, 'blue') + series_plot(ds2, 'orange')
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clustering-ex-3-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clustering-ex-3-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-clustering-ex-3-2-2-1">A <span class="process-math">\(1\times1\)</span> coordinate grid and set of axes that contain four data points corresponding to the vectors <span class="process-math">\(\vvec_1=\twovec{-2}1\text{,}\)</span> <span class="process-math">\(\vvec_2=\twovec11\text{,}\)</span> <span class="process-math">\(\vvec_3=\twovec12\text{,}\)</span> and <span class="process-math">\(\vvec_4=\twovec32\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-clustering-ex-3-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -2327,7 +2321,7 @@ C_2 \amp {}={} \amp \{\vvec_4\}.
 <div class="para logical" id="sec-dot-product-5-13-1-1">
 <div class="para">We’ll now use the objective to compare clusterings and to choose an appropriate value of <span class="process-math">\(k\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-5-13-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-5-13-1-1-2">
 <li id="sec-dot-product-5-13-1-1-2-1">
 <div class="para logical" id="sec-dot-product-5-13-1-1-2-1-1">
 <div class="para">In the previous activity, one initial choice of <span class="process-math">\(c_1\)</span> and <span class="process-math">\(c_2\)</span> led to the clustering:</div>
@@ -2472,7 +2466,7 @@ plotclusters(clusters, centroids)
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clustering-elbow-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-clustering-elbow-2-description" style="width: 100%; margin-left: 0%;">
 <div class="para" id="fig-clustering-elbow-2-2-1">A set of coordinate axes where the horizontal axis is labelled <span class="process-math">\(k\)</span> and the vertical axis is labelled “Objective”.  The horizontal range is from <span class="process-math">\(0\)</span> to <span class="process-math">\(9\)</span> while the vertical range is from <span class="process-math">\(0\)</span> to <span class="process-math">\(4\text{.}\)</span> There is also a coordinate grid to help in plotting points.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-clustering-elbow-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -2549,16 +2543,16 @@ plotclusters(clusters, centroids)
 \wvec=\fourvec1{-3}41.
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-1-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-1-1-1-2">
 <li id="sec-dot-product-7-1-1-1-2-1">
 <div class="para" id="sec-dot-product-7-1-1-1-2-1-1">Find the lengths of the vectors, <span class="process-math">\(\len{\vvec}\)</span> and <span class="process-math">\(\len{\wvec}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-1-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.1.a"><a tabindex="-1" href="#sec-dot-product-7-1-1-1-2-1" title="Copy heading and permalink for Item 6.1.5.1.a" aria-label="Copy heading and permalink for Item 6.1.5.1.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-1-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-1-1-1-2-2">
 <div class="para" id="sec-dot-product-7-1-1-1-2-2-1">Find the dot product <span class="process-math">\(\vvec\cdot\wvec\)</span> and use it to find the angle <span class="process-math">\(\theta\)</span> between <span class="process-math">\(\vvec\)</span> and <span class="process-math">\(\wvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-1-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.1.b"><a tabindex="-1" href="#sec-dot-product-7-1-1-1-2-2" title="Copy heading and permalink for Item 6.1.5.1.b" aria-label="Copy heading and permalink for Item 6.1.5.1.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-1-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2575,49 +2569,49 @@ plotclusters(clusters, centroids)
 \wvec = \threevec02{-1}.
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-2-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-2-1-1-2">
 <li id="sec-dot-product-7-2-1-1-2-1">
 <div class="para" id="sec-dot-product-7-2-1-1-2-1-1">Find the dot products <span class="process-math">\(\uvec\cdot\uvec\text{,}\)</span> <span class="process-math">\(\uvec\cdot\vvec\text{,}\)</span> and <span class="process-math">\(\uvec\cdot\wvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.2.a"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-1" title="Copy heading and permalink for Item 6.1.5.2.a" aria-label="Copy heading and permalink for Item 6.1.5.2.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-2-1-1-2-2">
 <div class="para logical" id="sec-dot-product-7-2-1-1-2-2-1">
 <div class="para">Use the dot products you just found to evaluate:</div>
-<ol class="decimal ol-marker-2" id="sec-dot-product-7-2-1-1-2-2-1-1">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-dot-product-7-2-1-1-2-2-1-1">
 <li id="sec-dot-product-7-2-1-1-2-2-1-1-1">
 <div class="para" id="sec-dot-product-7-2-1-1-2-2-1-1-1-1">
 <span class="process-math">\(\len{\uvec}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.2.b.1"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-1" title="Copy heading and permalink for Item 6.1.5.2.b.1" aria-label="Copy heading and permalink for Item 6.1.5.2.b.1">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.1"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-1" title="Copy heading and permalink for Item b.1" aria-label="Copy heading and permalink for Item b.1">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-2-1-1-2-2-1-1-2">
 <div class="para" id="sec-dot-product-7-2-1-1-2-2-1-1-2-1">
 <span class="process-math">\((-5\uvec)\cdot\vvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.2.b.2"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-2" title="Copy heading and permalink for Item 6.1.5.2.b.2" aria-label="Copy heading and permalink for Item 6.1.5.2.b.2">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.2"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-2" title="Copy heading and permalink for Item b.2" aria-label="Copy heading and permalink for Item b.2">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-2-1-1-2-2-1-1-3">
 <div class="para" id="sec-dot-product-7-2-1-1-2-2-1-1-3-1">
 <span class="process-math">\(\uvec\cdot(-3\vvec+2\wvec)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.2.b.3"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-3" title="Copy heading and permalink for Item 6.1.5.2.b.3" aria-label="Copy heading and permalink for Item 6.1.5.2.b.3">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.3"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-3" title="Copy heading and permalink for Item b.3" aria-label="Copy heading and permalink for Item b.3">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-2-1-1-2-2-1-1-4">
 <div class="para" id="sec-dot-product-7-2-1-1-2-2-1-1-4-1">
 <span class="process-math">\(\len{\frac1{\len{\uvec}} \uvec}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.2.b.4"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-4" title="Copy heading and permalink for Item 6.1.5.2.b.4" aria-label="Copy heading and permalink for Item 6.1.5.2.b.4">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.4"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1-1-4" title="Copy heading and permalink for Item b.4" aria-label="Copy heading and permalink for Item b.4">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.2.b"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2" title="Copy heading and permalink for Item 6.1.5.2.b" aria-label="Copy heading and permalink for Item 6.1.5.2.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-2-1-1-2-3">
 <div class="para" id="sec-dot-product-7-2-1-1-2-3-1">For what value of <span class="process-math">\(k\)</span> is <span class="process-math">\(\uvec\)</span> orthogonal to <span class="process-math">\(k\vvec+5\wvec\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.2.c"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-3" title="Copy heading and permalink for Item 6.1.5.2.c" aria-label="Copy heading and permalink for Item 6.1.5.2.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-dot-product-7-2-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2634,21 +2628,21 @@ plotclusters(clusters, centroids)
 \vvec\cdot\wvec=8.
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-3-1-1-4">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-3-1-1-4">
 <li id="sec-dot-product-7-3-1-1-4-1">
 <div class="para" id="sec-dot-product-7-3-1-1-4-1-1">What is <span class="process-math">\(\len{\vvec}\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.3.a"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-1" title="Copy heading and permalink for Item 6.1.5.3.a" aria-label="Copy heading and permalink for Item 6.1.5.3.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-3-1-1-4-2">
 <div class="para" id="sec-dot-product-7-3-1-1-4-2-1">What is the angle between <span class="process-math">\(\vvec\)</span> and <span class="process-math">\(\wvec\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.3.b"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-2" title="Copy heading and permalink for Item 6.1.5.3.b" aria-label="Copy heading and permalink for Item 6.1.5.3.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-3-1-1-4-3">
 <div class="para" id="sec-dot-product-7-3-1-1-4-3-1">Suppose that <span class="process-math">\(t\)</span> is a scalar.  Find the value of <span class="process-math">\(t\)</span> for which <span class="process-math">\(\vvec\)</span> is orthogonal to <span class="process-math">\(\wvec+t\vvec\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.3.c"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-3" title="Copy heading and permalink for Item 6.1.5.3.c" aria-label="Copy heading and permalink for Item 6.1.5.3.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-dot-product-7-3-1-1-4-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2659,26 +2653,26 @@ plotclusters(clusters, centroids)
 <div class="para logical" id="sec-dot-product-7-4-1-1">
 <div class="para">Suppose that <span class="process-math">\(\vvec=3\wvec\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-4-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-4-1-1-2">
 <li id="sec-dot-product-7-4-1-1-2-1">
 <div class="para" id="sec-dot-product-7-4-1-1-2-1-1">What is the relationship between <span class="process-math">\(\vvec\cdot\vvec\)</span> and <span class="process-math">\(\wvec\cdot\wvec\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.4.a"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-1" title="Copy heading and permalink for Item 6.1.5.4.a" aria-label="Copy heading and permalink for Item 6.1.5.4.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-4-1-1-2-2">
 <div class="para" id="sec-dot-product-7-4-1-1-2-2-1">What is the relationship between <span class="process-math">\(\len{\vvec}\)</span> and <span class="process-math">\(\len{\wvec}\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.4.b"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-2" title="Copy heading and permalink for Item 6.1.5.4.b" aria-label="Copy heading and permalink for Item 6.1.5.4.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-4-1-1-2-3">
 <div class="para" id="sec-dot-product-7-4-1-1-2-3-1">If <span class="process-math">\(\vvec=s\wvec\)</span> for some scalar <span class="process-math">\(s\text{,}\)</span> what is the relationship between <span class="process-math">\(\vvec\cdot\vvec\)</span> and <span class="process-math">\(\wvec\cdot\wvec\text{?}\)</span>  What is the relationship between <span class="process-math">\(\len{\vvec}\)</span> and <span class="process-math">\(\len{\wvec}\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.4.c"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-3" title="Copy heading and permalink for Item 6.1.5.4.c" aria-label="Copy heading and permalink for Item 6.1.5.4.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-4-1-1-2-4">
 <div class="para" id="sec-dot-product-7-4-1-1-2-4-1">Suppose that <span class="process-math">\(\vvec=\threevec{3}{-2}2\text{.}\)</span>  Find a scalar <span class="process-math">\(s\)</span> so that <span class="process-math">\(s\vvec\)</span> has length 1.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.4.d"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-4" title="Copy heading and permalink for Item 6.1.5.4.d" aria-label="Copy heading and permalink for Item 6.1.5.4.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-dot-product-7-4-1-1-2-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2710,26 +2704,26 @@ plotclusters(clusters, centroids)
 </div>
 <div class="para">and a general vector <span class="process-math">\(\xvec=\threevec xyz\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-6-1-1-3">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-6-1-1-3">
 <li id="sec-dot-product-7-6-1-1-3-1">
 <div class="para" id="sec-dot-product-7-6-1-1-3-1-1">Write an equation in terms of <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(z\)</span> that describes all the vectors <span class="process-math">\(\xvec\)</span> orthogonal to <span class="process-math">\(\vvec_1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.6.a"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-1" title="Copy heading and permalink for Item 6.1.5.6.a" aria-label="Copy heading and permalink for Item 6.1.5.6.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-6-1-1-3-2">
 <div class="para" id="sec-dot-product-7-6-1-1-3-2-1">Write a linear system that describes all the vectors <span class="process-math">\(\xvec\)</span> orthogonal to both <span class="process-math">\(\vvec_1\)</span> and <span class="process-math">\(\vvec_2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.6.b"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-2" title="Copy heading and permalink for Item 6.1.5.6.b" aria-label="Copy heading and permalink for Item 6.1.5.6.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-6-1-1-3-3">
 <div class="para" id="sec-dot-product-7-6-1-1-3-3-1">Write the solution set to this linear system in parametric form.  What type of geometric object does this solution set represent?  Indicate with a rough sketch why this makes sense.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.6.c"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-3" title="Copy heading and permalink for Item 6.1.5.6.c" aria-label="Copy heading and permalink for Item 6.1.5.6.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-6-1-1-3-4">
 <div class="para" id="sec-dot-product-7-6-1-1-3-4-1">Give a parametric description of all vectors orthogonal to <span class="process-math">\(\vvec_1\text{.}\)</span>  What type of geometric object does this represent?  Indicate with a rough sketch why this makes sense.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.6.d"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-4" title="Copy heading and permalink for Item 6.1.5.6.d" aria-label="Copy heading and permalink for Item 6.1.5.6.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-dot-product-7-6-1-1-3-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2739,16 +2733,16 @@ plotclusters(clusters, centroids)
 <article class="exercise exercise-like" id="sec-dot-product-7-7"><h3 class="heading"><span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-dot-product-7-7-1-1">
 <div class="para">Explain your responses to these questions.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-7-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-7-1-1-1">
 <li id="sec-dot-product-7-7-1-1-1-1">
 <div class="para" id="sec-dot-product-7-7-1-1-1-1-1">Suppose that <span class="process-math">\(\vvec\)</span> is orthogonal to both <span class="process-math">\(\wvec_1\)</span> and <span class="process-math">\(\wvec_2\text{.}\)</span>  Can you guarantee that <span class="process-math">\(\vvec\)</span> is also orthogonal to any linear combination <span class="process-math">\(c_1\wvec_1+c_2\wvec_2\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-7-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.7.a"><a tabindex="-1" href="#sec-dot-product-7-7-1-1-1-1" title="Copy heading and permalink for Item 6.1.5.7.a" aria-label="Copy heading and permalink for Item 6.1.5.7.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-7-1-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-7-1-1-1-2">
 <div class="para" id="sec-dot-product-7-7-1-1-1-2-1">Suppose that <span class="process-math">\(\vvec\)</span> is orthogonal to itself.  What can you say about <span class="process-math">\(\vvec\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-7-1-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.7.b"><a tabindex="-1" href="#sec-dot-product-7-7-1-1-1-2" title="Copy heading and permalink for Item 6.1.5.7.b" aria-label="Copy heading and permalink for Item 6.1.5.7.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-7-1-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2759,11 +2753,11 @@ plotclusters(clusters, centroids)
 <div class="para logical" id="sec-dot-product-7-8-1-1">
 <div class="para">Suppose that <span class="process-math">\(\vvec_1\text{,}\)</span> <span class="process-math">\(\vvec_2\text{,}\)</span> and <span class="process-math">\(\vvec_3\)</span> form a basis for <span class="process-math">\(\real^3\)</span> and that each vector is orthogonal to the other two.  Suppose also that <span class="process-math">\(\vvec\)</span> is another vector in <span class="process-math">\(\real^3\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-8-1-1-7">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-8-1-1-7">
 <li id="sec-dot-product-7-8-1-1-7-1">
 <div class="para" id="sec-dot-product-7-8-1-1-7-1-1">Explain why <span class="process-math">\(\vvec=c_1\vvec_1+c_2\vvec_2+c_3\vvec_3\)</span> for some scalars <span class="process-math">\(c_1\text{,}\)</span> <span class="process-math">\(c_2\text{,}\)</span> and <span class="process-math">\(c_3\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.8.a"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-1" title="Copy heading and permalink for Item 6.1.5.8.a" aria-label="Copy heading and permalink for Item 6.1.5.8.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-8-1-1-7-2">
 <div class="para logical" id="sec-dot-product-7-8-1-1-7-2-1">
@@ -2784,7 +2778,7 @@ c_1=\frac{\vvec\cdot\vvec_1}{\vvec_1\cdot\vvec_1}.
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.8.b"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-2" title="Copy heading and permalink for Item 6.1.5.8.b" aria-label="Copy heading and permalink for Item 6.1.5.8.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-8-1-1-7-3">
 <div class="para logical" id="sec-dot-product-7-8-1-1-7-3-1">
@@ -2800,7 +2794,7 @@ c_1=\frac{\vvec\cdot\vvec_1}{\vvec_1\cdot\vvec_1}.
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.8.c"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-3" title="Copy heading and permalink for Item 6.1.5.8.c" aria-label="Copy heading and permalink for Item 6.1.5.8.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-dot-product-7-8-1-1-7-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2810,16 +2804,16 @@ c_1=\frac{\vvec\cdot\vvec_1}{\vvec_1\cdot\vvec_1}.
 <article class="exercise exercise-like" id="sec-dot-product-7-9"><h3 class="heading"><span class="codenumber">9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-dot-product-7-9-1-1">
 <div class="para">Suppose that <span class="process-math">\(\vvec_1\text{,}\)</span> <span class="process-math">\(\vvec_2\text{,}\)</span> and <span class="process-math">\(\vvec_3\)</span> are three nonzero vectors that are pairwise orthogonal;  that is, each vector is orthogonal to the other two.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-9-1-1-4">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-9-1-1-4">
 <li id="sec-dot-product-7-9-1-1-4-1">
 <div class="para" id="sec-dot-product-7-9-1-1-4-1-1">Explain why <span class="process-math">\(\vvec_3\)</span> cannot be a linear combination of <span class="process-math">\(\vvec_1\)</span> and <span class="process-math">\(\vvec_2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-9-1-1-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.9.a"><a tabindex="-1" href="#sec-dot-product-7-9-1-1-4-1" title="Copy heading and permalink for Item 6.1.5.9.a" aria-label="Copy heading and permalink for Item 6.1.5.9.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-9-1-1-4-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-9-1-1-4-2">
 <div class="para" id="sec-dot-product-7-9-1-1-4-2-1">Explain why this set of three vectors is linearly independent.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-9-1-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.9.b"><a tabindex="-1" href="#sec-dot-product-7-9-1-1-4-2" title="Copy heading and permalink for Item 6.1.5.9.b" aria-label="Copy heading and permalink for Item 6.1.5.9.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-9-1-1-4-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-9-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2836,24 +2830,24 @@ q(\xvec) = \xvec\cdot(A\xvec),
 </div>
 <div class="para">where <span class="process-math">\(\xvec\)</span> is a vector in <span class="process-math">\(\real^n\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-10-1-1-6">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-10-1-1-6">
 <li id="sec-dot-product-7-10-1-1-6-1">
 <div class="para" id="sec-dot-product-7-10-1-1-6-1-1">Suppose that <span class="process-math">\(A=\begin{bmatrix}
 1 \amp 2 \\
 2 \amp 1 \\
 \end{bmatrix}\)</span> and <span class="process-math">\(\xvec=\twovec21\text{.}\)</span>  Evaluate <span class="process-math">\(q(\xvec) = \xvec\cdot(A\xvec)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.10.a"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-1" title="Copy heading and permalink for Item 6.1.5.10.a" aria-label="Copy heading and permalink for Item 6.1.5.10.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-10-1-1-6-2">
 <div class="para" id="sec-dot-product-7-10-1-1-6-2-1">For a general vector <span class="process-math">\(\xvec=\twovec xy\text{,}\)</span> evaluate <span class="process-math">\(q(\xvec) = \xvec\cdot(A\xvec)\)</span> as an expression involving <span class="process-math">\(x\)</span> and <span class="process-math">\(y\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.10.b"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-2" title="Copy heading and permalink for Item 6.1.5.10.b" aria-label="Copy heading and permalink for Item 6.1.5.10.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-10-1-1-6-3">
 <div class="para" id="sec-dot-product-7-10-1-1-6-3-1">Suppose that <span class="process-math">\(\vvec\)</span> is an eigenvector of a matrix <span class="process-math">\(A\)</span> with associated eigenvalue <span class="process-math">\(\lambda\)</span> and that <span class="process-math">\(\vvec\)</span> has length 1.  What is the value of the function <span class="process-math">\(q(\vvec)\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.10.c"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-3" title="Copy heading and permalink for Item 6.1.5.10.c" aria-label="Copy heading and permalink for Item 6.1.5.10.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-dot-product-7-10-1-1-6-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-10-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2956,7 +2950,7 @@ q(\xvec) = \xvec\cdot(A\xvec),
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-ex-eq-line-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-ex-eq-line-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-ex-eq-line-2-2-1">A line moves across the diagram with a coordinate grid and axes in the background.  There are three vectors, one labelled <span class="process-math">\(\pvec\text{,}\)</span> which begins at the origin and ends at a point on the line, and a vector <span class="process-math">\(\nvec\text{,}\)</span> which begins at the tip of <span class="process-math">\(\pvec\)</span> and points orthogonally to the line. There is a third vector <span class="process-math">\(\xvec\text{,}\)</span> which begins at the origin and ends at a general point on the line.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-ex-eq-line-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -2964,37 +2958,37 @@ q(\xvec) = \xvec\cdot(A\xvec),
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">6.1.21<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A line, a point <span class="process-math">\(\pvec\)</span> on the line, and a vector <span class="process-math">\(\nvec\)</span> perpendicular to the line.<div class="autopermalink" aria-hidden="true" data-description="Figure 6.1.21"><a tabindex="-1" href="#fig-ex-eq-line" title="Copy heading and permalink for Figure 6.1.21" aria-label="Copy heading and permalink for Figure 6.1.21">🔗</a></div></figcaption>
 </figure> 
 <div class="para logical" id="sec-dot-product-7-11-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-dot-product-7-11-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-dot-product-7-11-1-3-1">
 <li id="sec-dot-product-7-11-1-3-1-1">
 <div class="para" id="sec-dot-product-7-11-1-3-1-1-1">Find the slope and vertical intercept of the line shown in <a href="sec-dot-product.html#fig-ex-eq-line" class="xref" data-knowl="./knowl/xref/fig-ex-eq-line.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.1.21">Figure 6.1.21</a>.  Then write an equation for the line in the form <span class="process-math">\(y=mx+b\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.11.a"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-1" title="Copy heading and permalink for Item 6.1.5.11.a" aria-label="Copy heading and permalink for Item 6.1.5.11.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-11-1-3-1-2">
 <div class="para" id="sec-dot-product-7-11-1-3-1-2-1">Suppose that <span class="process-math">\(\pvec\)</span> is a point on the line, that <span class="process-math">\(\nvec\)</span> is a vector perpendicular to the line, and that <span class="process-math">\(\xvec=\twovec xy\)</span> is a general point on the line.  Sketch the vector <span class="process-math">\(\xvec-\pvec\)</span> and describe the angle between this vector and the vector <span class="process-math">\(\nvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.11.b"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-2" title="Copy heading and permalink for Item 6.1.5.11.b" aria-label="Copy heading and permalink for Item 6.1.5.11.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-11-1-3-1-3">
 <div class="para" id="sec-dot-product-7-11-1-3-1-3-1">What is the value of the dot product <span class="process-math">\(\nvec\cdot(\xvec
 - \pvec)\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.11.c"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-3" title="Copy heading and permalink for Item 6.1.5.11.c" aria-label="Copy heading and permalink for Item 6.1.5.11.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-11-1-3-1-4">
 <div class="para" id="sec-dot-product-7-11-1-3-1-4-1">Explain why the equation of the line can be written in the form <span class="process-math">\(\nvec\cdot\xvec = \nvec\cdot\pvec\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.11.d"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-4" title="Copy heading and permalink for Item 6.1.5.11.d" aria-label="Copy heading and permalink for Item 6.1.5.11.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-11-1-3-1-5">
 <div class="para" id="sec-dot-product-7-11-1-3-1-5-1">Identify the vectors <span class="process-math">\(\pvec\)</span> and <span class="process-math">\(\nvec\)</span> for the line illustrated in <a href="sec-dot-product.html#fig-ex-eq-line" class="xref" data-knowl="./knowl/xref/fig-ex-eq-line.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 6.1.21">Figure 6.1.21</a> and use them to write the equation of the line in terms of <span class="process-math">\(x\)</span> and <span class="process-math">\(y\text{.}\)</span>  Verify that this expression is algebraically equivalent to the equation <span class="process-math">\(y=mx+b\)</span> that you earlier found for this line.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.11.e"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-5" title="Copy heading and permalink for Item 6.1.5.11.e" aria-label="Copy heading and permalink for Item 6.1.5.11.e">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item e"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-5" title="Copy heading and permalink for Item e" aria-label="Copy heading and permalink for Item e">🔗</a></div>
 </li>
 <li id="sec-dot-product-7-11-1-3-1-6">
 <div class="para" id="sec-dot-product-7-11-1-3-1-6-1">Explain why any line in the plane can be described by an equation having the form <span class="process-math">\(Ax+By = C\text{.}\)</span>  What is the significance of the vector <span class="process-math">\(\twovec AB\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-6-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 6.1.5.11.f"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-6" title="Copy heading and permalink for Item 6.1.5.11.f" aria-label="Copy heading and permalink for Item 6.1.5.11.f">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item f"><a tabindex="-1" href="#sec-dot-product-7-11-1-3-1-6" title="Copy heading and permalink for Item f" aria-label="Copy heading and permalink for Item f">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-dot-product-7-11-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -3009,7 +3003,7 @@ q(\xvec) = \xvec\cdot(A\xvec),
 </div></main>
 </div>
 <div id="ptx-page-footer" class="ptx-page-footer">
-<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
 </div>
 <script>diagcess.Base.init()</script>
 </body>

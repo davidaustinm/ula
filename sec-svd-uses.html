@@ -17,9 +17,15 @@
 <title>Using Singular Value Decompositions</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
 <link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
-<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-2 { system: extends decimal; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-3 { system: extends decimal; prefix: ''; suffix: '.. '; }
+@counter-style ptx-marker-4 { system: extends lower-roman; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-0 { system: extends lower-alpha; prefix: '('; suffix: ') '; }
+</style>
 <script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
 startMathJax({
 hasWebworkReps: false,
@@ -28,7 +34,7 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta property="og:type" content="book">
 <meta name="twitter:title" content="Understanding Linear Algebra">
@@ -37,8 +43,8 @@ lang: "en-US",
 <meta name="twitter:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta property="og:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.48"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.48"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -49,25 +55,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.2.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.18d8728f6d56e11d.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.b388362b5f43738a.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
-<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.8086b62682b271d1.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script><script>// Make *any* div with class 'sagecell-sage' an executable Sage cell
 // Their results will be linked, only within language type
@@ -701,7 +695,7 @@ print(V)
 \xvec = \threevec{-1}36
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-4-6-1-1-3">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-4-6-1-1-3">
 <li id="sec-svd-uses-4-6-1-1-3-1">
 <div class="para" id="sec-svd-uses-4-6-1-1-3-1-1">Find a singular value decomposition for <span class="process-math">\(A\)</span> using the Sage cell below.  What are singular values of <span class="process-math">\(A\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-4-6-1-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -858,7 +852,7 @@ V = matrix(4,4,[h,h,h,h,  h,-h,-h,h,  -h,-h,h,h,  -h,h,-h,h])
 Sigma = diagonal_matrix([500, 100, 20, 4])
 </script></div> 
 <div class="para logical" id="sec-svd-uses-5-4-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-5-4-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-5-4-1-3-1">
 <li id="sec-svd-uses-5-4-1-3-1-1">
 <div class="para" id="sec-svd-uses-5-4-1-3-1-1-1">Form the matrix <span class="process-math">\(A=U\Sigma V^T\text{.}\)</span>  What is <span class="process-math">\(\rank(A)\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-5-4-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -958,7 +952,7 @@ A = A_r \amp = \sigma_1\uvec_1\vvec_1^T +
 <div class="para" id="sec-svd-uses-6-2">In <a href="sec-pca.html" class="internal" title="Section 7.3: Principal Component Analysis">Section 7.3</a>, we explored principal component analysis as a technique to reduce the dimension of a dataset. In particular, we constructed the covariance matrix <span class="process-math">\(C\)</span> from a demeaned data matrix and saw that the eigenvalues and eigenvectors of <span class="process-math">\(C\)</span> tell us about the variance of the dataset in different directions.  We referred to the eigenvectors of <span class="process-math">\(C\)</span> as <em class="emphasis">principal components</em> and found that projecting the data onto a subspace defined by the first few principal components frequently gave us a way to visualize the dataset.  As we added more principal components, we retained more information about the original dataset.  This feels similar to the rank <span class="process-math">\(k\)</span> approximations we have just seen so let’s explore the connection.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-6-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical" id="sec-svd-uses-6-3">
-<div class="para">Suppose that we have a dataset with <span class="process-math">\(N\)</span> points, that <span class="process-math">\(A\)</span> represents the demeaned data matrix, that <span class="process-math">\(A = U\Sigma V^T\)</span> is a singular value decomposition, and that the singular values are <span class="process-math">\(A\)</span> are denoted as <span class="process-math">\(\sigma_i\text{.}\)</span> It follows that the covariance matrix</div>
+<div class="para">Suppose that we have a dataset with <span class="process-math">\(N\)</span> points, that <span class="process-math">\(A\)</span> represents the demeaned data matrix, that <span class="process-math">\(A = U\Sigma V^T\)</span> is a singular value decomposition, and that the singular values of <span class="process-math">\(A\)</span> are denoted as <span class="process-math">\(\sigma_i\text{.}\)</span> It follows that the covariance matrix</div>
 <div class="displaymath process-math" id="sec-svd-uses-6-3-6">
 \begin{equation*}
 C = \frac1N AA^T = \frac1N (U\Sigma V^T) (U\Sigma V^T)^T =
@@ -1004,7 +998,7 @@ V_{\uvec_i} = \frac1N\sigma_i^2.
 df.T
 </script></div> 
 <div class="para logical" id="sec-svd-uses-6-4-1-4">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-6-4-1-4-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-6-4-1-4-1">
 <li id="sec-svd-uses-6-4-1-4-1-1">
 <div class="para" id="sec-svd-uses-6-4-1-4-1-1-1">Find the singular values of <span class="process-math">\(A\)</span> using the command <code class="code-inline tex2jax_ignore">A.singular_values()</code> and use them to determine the variance <span class="process-math">\(V_{\uvec_j}\)</span> in the direction of each of the four principal components.  What is the fraction of variance retained by the first two principal components?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-6-4-1-4-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1079,7 +1073,7 @@ data = Gamma2.columns()
 print(A)
 </script></div> 
 <div class="para logical" id="sec-svd-uses-7-3-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-7-3-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-7-3-1-3-1">
 <li id="sec-svd-uses-7-3-1-3-1-1">
 <div class="para" id="sec-svd-uses-7-3-1-3-1-1-1">If we interpret 0 as black and 1 as white, this matrix represents an image as shown below.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-7-3-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1087,7 +1081,7 @@ print(A)
 </script></div>
 <div class="para logical" id="sec-svd-uses-7-3-1-3-1-1-3">
 <div class="para">We will explore how the singular value decomposition helps us to compress this image.</div>
-<ol class="decimal ol-marker-2" id="sec-svd-uses-7-3-1-3-1-1-3-1">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-svd-uses-7-3-1-3-1-1-3-1">
 <li id="sec-svd-uses-7-3-1-3-1-1-3-1-1">
 <div class="para" id="sec-svd-uses-7-3-1-3-1-1-3-1-1-1">By inspecting the image represented by <span class="process-math">\(A\text{,}\)</span> identify a basis for <span class="process-math">\(\col(A)\)</span> and determine <span class="process-math">\(\rank(A)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-7-3-1-3-1-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1136,7 +1130,7 @@ A = A_k = \sigma_1\uvec_1\vvec_1^T +
 <li id="sec-svd-uses-7-3-1-3-1-2">
 <div class="para logical" id="sec-svd-uses-7-3-1-3-1-2-1">
 <div class="para">Next we’ll explore an example based on a photograph.</div>
-<ol class="decimal ol-marker-2" id="sec-svd-uses-7-3-1-3-1-2-1-1">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-svd-uses-7-3-1-3-1-2-1-1">
 <li id="sec-svd-uses-7-3-1-3-1-2-1-1-1">
 <div class="para" id="sec-svd-uses-7-3-1-3-1-2-1-1-1-1">Consider the following image consisting of an array of <span class="process-math">\(316\times310\)</span> pixels stored in the matrix <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-7-3-1-3-1-2-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1174,7 +1168,7 @@ display_matrix(A)
 </script></div>
 <div class="para logical" id="sec-svd-uses-7-3-1-3-1-3-3">
 <div class="para">This image is similar to the image of the letter "O" we first studied in this activity, but there are splotchy regions in the background that result, perhaps, from scanning the image.  We think of the splotchy regions as noise, and our goal is to improve the quality of the image by reducing the noise.</div>
-<ol class="decimal ol-marker-2" id="sec-svd-uses-7-3-1-3-1-3-3-1">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-svd-uses-7-3-1-3-1-3-3-1">
 <li id="sec-svd-uses-7-3-1-3-1-3-3-1-1">
 <div class="para" id="sec-svd-uses-7-3-1-3-1-3-3-1-1-1">Plot the singular values below.  How are the singular values of this matrix similar to those represented by the clean image that we considered earlier and how are they different?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-7-3-1-3-1-3-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1277,7 +1271,7 @@ cases
 </div> <div id="sec-svd-uses-8-5-1-5" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">display_matrix(A.matrix_from_columns(range(50)))
 </script></div> 
 <div class="para logical" id="sec-svd-uses-8-5-1-6">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-8-5-1-6-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-8-5-1-6-1">
 <li id="sec-svd-uses-8-5-1-6-1-1">
 <div class="para" id="sec-svd-uses-8-5-1-6-1-1-1">Plot the singular values of <span class="process-math">\(A\)</span> below.  Describe the significance of this plot, including the relative contributions from the singular values <span class="process-math">\(\sigma_k\)</span> as <span class="process-math">\(k\)</span> increases.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-8-5-1-6-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
@@ -1472,16 +1466,16 @@ A = \begin{bmatrix}
 </div> <div id="sec-svd-uses-10-1-1-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div> 
 <div class="para logical" id="sec-svd-uses-10-1-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-10-1-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-10-1-1-3-1">
 <li id="sec-svd-uses-10-1-1-3-1-1">
 <div class="para" id="sec-svd-uses-10-1-1-3-1-1-1">Find the singular values of <span class="process-math">\(A\text{.}\)</span>  What is <span class="process-math">\(\rank(A)\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-1-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.1.a"><a tabindex="-1" href="#sec-svd-uses-10-1-1-3-1-1" title="Copy heading and permalink for Item 7.5.8.1.a" aria-label="Copy heading and permalink for Item 7.5.8.1.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-svd-uses-10-1-1-3-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-1-1-3-1-2">
 <div class="para" id="sec-svd-uses-10-1-1-3-1-2-1">Find the sequence of matrices <span class="process-math">\(A_1\text{,}\)</span> <span class="process-math">\(A_2\text{,}\)</span> <span class="process-math">\(A_3\text{,}\)</span> and <span class="process-math">\(A_4\)</span> where <span class="process-math">\(A_k\)</span> is the rank <span class="process-math">\(k\)</span> approximation of <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-1-1-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.1.b"><a tabindex="-1" href="#sec-svd-uses-10-1-1-3-1-2" title="Copy heading and permalink for Item 7.5.8.1.b" aria-label="Copy heading and permalink for Item 7.5.8.1.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-svd-uses-10-1-1-3-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-1-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1506,22 +1500,22 @@ A = \begin{bmatrix}
 </div> <div id="sec-svd-uses-10-2-1-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div> 
 <div class="para logical" id="sec-svd-uses-10-2-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-10-2-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-10-2-1-3-1">
 <li id="sec-svd-uses-10-2-1-3-1-1">
 <div class="para" id="sec-svd-uses-10-2-1-3-1-1-1">Set up a linear system <span class="process-math">\(A\xvec = \bvec\)</span> describing the coefficients <span class="process-math">\(\xvec =
 \threevec{\beta_0}{\beta_1}{\beta_2}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.2.a"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-1" title="Copy heading and permalink for Item 7.5.8.2.a" aria-label="Copy heading and permalink for Item 7.5.8.2.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-2-1-3-1-2">
 <div class="para" id="sec-svd-uses-10-2-1-3-1-2-1">Find the singular value decomposition of <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.2.b"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-2" title="Copy heading and permalink for Item 7.5.8.2.b" aria-label="Copy heading and permalink for Item 7.5.8.2.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-2-1-3-1-3">
 <div class="para" id="sec-svd-uses-10-2-1-3-1-3-1">Use the singular value decomposition to find the least-squares approximate solution <span class="process-math">\(\xhat\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.2.c"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-3" title="Copy heading and permalink for Item 7.5.8.2.c" aria-label="Copy heading and permalink for Item 7.5.8.2.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-2-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1532,23 +1526,23 @@ A = \begin{bmatrix}
 <div class="para logical" id="sec-svd-uses-10-3-1-1">
 <div class="para">Remember that the outer product of two vectors <span class="process-math">\(\uvec\)</span> and <span class="process-math">\(\vvec\)</span> is the matrix <span class="process-math">\(\uvec~\vvec^T\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-10-3-1-1-4">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-10-3-1-1-4">
 <li id="sec-svd-uses-10-3-1-1-4-1">
 <div class="para" id="sec-svd-uses-10-3-1-1-4-1-1">Suppose that <span class="process-math">\(\uvec = \twovec{2}{-3}\)</span> and <span class="process-math">\(\vvec=\threevec201\text{.}\)</span>  Evaluate the outer product <span class="process-math">\(\uvec~\vvec^T\text{.}\)</span>  To get a clearer sense of how this works, perform this operation without using technology.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para" id="sec-svd-uses-10-3-1-1-4-1-2">How is each of the columns of <span class="process-math">\(\uvec~\vvec^T\)</span> related to <span class="process-math">\(\uvec\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.3.a"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-1" title="Copy heading and permalink for Item 7.5.8.3.a" aria-label="Copy heading and permalink for Item 7.5.8.3.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-3-1-1-4-2">
 <div class="para" id="sec-svd-uses-10-3-1-1-4-2-1">Suppose <span class="process-math">\(\uvec\)</span> and <span class="process-math">\(\vvec\)</span> are general vectors.  What is <span class="process-math">\(\rank(\uvec~\vvec^T)\)</span> and what is a basis for its column space <span class="process-math">\(\col(\uvec~\vvec^T)\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.3.b"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-2" title="Copy heading and permalink for Item 7.5.8.3.b" aria-label="Copy heading and permalink for Item 7.5.8.3.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-3-1-1-4-3">
 <div class="para" id="sec-svd-uses-10-3-1-1-4-3-1">Suppose that <span class="process-math">\(\uvec\)</span> is a unit vector.  What is the effect of multiplying a vector by the matrix <span class="process-math">\(\uvec~\uvec^T\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.3.c"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-3" title="Copy heading and permalink for Item 7.5.8.3.c" aria-label="Copy heading and permalink for Item 7.5.8.3.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1-4-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1565,35 +1559,35 @@ A = matrix(std.values).T
 df.T
 </script></div> 
 <div class="para logical" id="sec-svd-uses-10-4-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-10-4-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-10-4-1-3-1">
 <li id="sec-svd-uses-10-4-1-3-1-1">
 <div class="para" id="sec-svd-uses-10-4-1-3-1-1-1">Find the singular values of <span class="process-math">\(A\)</span> and use them to determine the variance in the direction of the principal components.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-svd-uses-10-4-1-3-1-1-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.4.a"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-1" title="Copy heading and permalink for Item 7.5.8.4.a" aria-label="Copy heading and permalink for Item 7.5.8.4.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-4-1-3-1-2">
 <div class="para" id="sec-svd-uses-10-4-1-3-1-2-1">For what fraction of the variance do the first two principal components account?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.4.b"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-2" title="Copy heading and permalink for Item 7.5.8.4.b" aria-label="Copy heading and permalink for Item 7.5.8.4.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-4-1-3-1-3">
 <div class="para" id="sec-svd-uses-10-4-1-3-1-3-1">Find a singular value decomposition of <span class="process-math">\(A\)</span> and construct the <span class="process-math">\(2\times1057\)</span> matrix <span class="process-math">\(B\)</span> whose entries are the coordinates of the demeaned data points projected on to the two-dimensional subspace spanned by the first two principal components.  You can plot the projected data points using <code class="code-inline tex2jax_ignore">list_plot(B.columns())</code>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-svd-uses-10-4-1-3-1-3-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.4.c"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-3" title="Copy heading and permalink for Item 7.5.8.4.c" aria-label="Copy heading and permalink for Item 7.5.8.4.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-4-1-3-1-4">
 <div class="para" id="sec-svd-uses-10-4-1-3-1-4-1">Study the entries in the first two principal components <span class="process-math">\(\uvec_1\)</span> and <span class="process-math">\(\uvec_2\text{.}\)</span>  Would a more expensive house lie on the left, right, top, or bottom of the plot you constructed?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.4.d"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-4" title="Copy heading and permalink for Item 7.5.8.4.d" aria-label="Copy heading and permalink for Item 7.5.8.4.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-4-1-3-1-5">
 <div class="para" id="sec-svd-uses-10-4-1-3-1-5-1">In what ways does a house that lies on the far left of the plot you constructed differ from an average house? In what ways does a house that lies near the top of the plot you constructed differ from an average house?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.4.e"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-5" title="Copy heading and permalink for Item 7.5.8.4.e" aria-label="Copy heading and permalink for Item 7.5.8.4.e">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item e"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3-1-5" title="Copy heading and permalink for Item e" aria-label="Copy heading and permalink for Item e">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-4-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1608,33 +1602,33 @@ v = vector(188*[1])
 fivefour
 </script></div> 
 <div class="para logical" id="sec-svd-uses-10-5-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-10-5-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-10-5-1-3-1">
 <li id="sec-svd-uses-10-5-1-3-1-1">
 <div class="para" id="sec-svd-uses-10-5-1-3-1-1-1">The cell above also defined the 188-dimensional vector <span class="process-math">\(\vvec\)</span> whose entries are all 1.  What does the product <span class="process-math">\(A\vvec\)</span> represent?  Use the following cell to evaluate this product.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-svd-uses-10-5-1-3-1-1-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.5.a"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-1" title="Copy heading and permalink for Item 7.5.8.5.a" aria-label="Copy heading and permalink for Item 7.5.8.5.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-5-1-3-1-2">
 <div class="para" id="sec-svd-uses-10-5-1-3-1-2-1">How does the product <span class="process-math">\(A\vvec\)</span> tell us which justice voted in the majority most frequently?  What does this say about the presence of a swing vote on the court?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.5.b"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-2" title="Copy heading and permalink for Item 7.5.8.5.b" aria-label="Copy heading and permalink for Item 7.5.8.5.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-5-1-3-1-3">
 <div class="para" id="sec-svd-uses-10-5-1-3-1-3-1">How does this product tell us whether we should characterize this court as leaning conservative or progressive?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.5.c"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-3" title="Copy heading and permalink for Item 7.5.8.5.c" aria-label="Copy heading and permalink for Item 7.5.8.5.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-5-1-3-1-4">
 <div class="para" id="sec-svd-uses-10-5-1-3-1-4-1">How does this product tell us about the presence of a second swing vote on the court?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.5.d"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-4" title="Copy heading and permalink for Item 7.5.8.5.d" aria-label="Copy heading and permalink for Item 7.5.8.5.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-5-1-3-1-5">
 <div class="para" id="sec-svd-uses-10-5-1-3-1-5-1">Study the left singular vector <span class="process-math">\(\uvec_3\)</span> and describe how it reinforces the fact that there was a second swing vote.  Who was this second swing vote?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.5.e"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-5" title="Copy heading and permalink for Item 7.5.8.5.e" aria-label="Copy heading and permalink for Item 7.5.8.5.e">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item e"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3-1-5" title="Copy heading and permalink for Item e" aria-label="Copy heading and permalink for Item e">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-5-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1648,39 +1642,39 @@ A = 1/100*matrix(RDF, agreement.values)
 agreement
 </script></div> 
 <div class="para logical" id="sec-svd-uses-10-6-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-10-6-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-10-6-1-3-1">
 <li id="sec-svd-uses-10-6-1-3-1-1">
 <div class="para" id="sec-svd-uses-10-6-1-3-1-1-1">Examine the matrix <span class="process-math">\(A\text{.}\)</span>  What special structure does this matrix have and why should we expect it to have this structure?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.6.a"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-1" title="Copy heading and permalink for Item 7.5.8.6.a" aria-label="Copy heading and permalink for Item 7.5.8.6.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-6-1-3-1-2">
 <div class="para" id="sec-svd-uses-10-6-1-3-1-2-1">Plot the singular values of <span class="process-math">\(A\)</span> below.  For what value of <span class="process-math">\(k\)</span> would the approximation <span class="process-math">\(A_k\)</span> be a reasonable approximation of <span class="process-math">\(A\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-svd-uses-10-6-1-3-1-2-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">plot_sv(A)
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.6.b"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-2" title="Copy heading and permalink for Item 7.5.8.6.b" aria-label="Copy heading and permalink for Item 7.5.8.6.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-6-1-3-1-3">
 <div class="para" id="sec-svd-uses-10-6-1-3-1-3-1">Find a singular value decomposition <span class="process-math">\(A=U\Sigma V^T\)</span> and examine the matrices <span class="process-math">\(U\)</span> and <span class="process-math">\(V\)</span> using, for instance, <code class="code-inline tex2jax_ignore">n(U, 3)</code>.  What do you notice about the relationship between <span class="process-math">\(U\)</span> and <span class="process-math">\(V\)</span> and why should we expect this relationship to hold?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-svd-uses-10-6-1-3-1-3-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.6.c"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-3" title="Copy heading and permalink for Item 7.5.8.6.c" aria-label="Copy heading and permalink for Item 7.5.8.6.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-6-1-3-1-4">
 <div class="para" id="sec-svd-uses-10-6-1-3-1-4-1">The command <code class="code-inline tex2jax_ignore">approximate(A, k)</code> will form the approximating matrix <span class="process-math">\(A_k\text{.}\)</span>  Study the matrix <span class="process-math">\(A_1\)</span> using the <code class="code-inline tex2jax_ignore">display_matrix</code> command. Which justice or justices seem to be most agreeable, that is, most likely to agree with other justices? Which justice is least agreeable?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-svd-uses-10-6-1-3-1-4-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.6.d"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-4" title="Copy heading and permalink for Item 7.5.8.6.d" aria-label="Copy heading and permalink for Item 7.5.8.6.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-6-1-3-1-5">
 <div class="para" id="sec-svd-uses-10-6-1-3-1-5-1">Examine the difference <span class="process-math">\(A_2-A_1\)</span> and describe how this tells us about the presence of voting blocs and swing votes on the court.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-svd-uses-10-6-1-3-1-5-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.6.e"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-5" title="Copy heading and permalink for Item 7.5.8.6.e" aria-label="Copy heading and permalink for Item 7.5.8.6.e">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item e"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3-1-5" title="Copy heading and permalink for Item e" aria-label="Copy heading and permalink for Item e">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-6-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1691,26 +1685,26 @@ agreement
 <div class="para logical" id="sec-svd-uses-10-7-1-1">
 <div class="para">Suppose that <span class="process-math">\(A=U_r\Sigma_rV_r^T\)</span> is a reduced singular value decomposition of the <span class="process-math">\(m\times n\)</span> matrix <span class="process-math">\(A\text{.}\)</span> The matrix <span class="process-math">\(A^+ = V_r\Sigma_r^{-1}U_r^T\)</span> is called the <em class="emphasis">Moore-Penrose inverse</em> of <span class="process-math">\(A\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-10-7-1-1-7">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-10-7-1-1-7">
 <li id="sec-svd-uses-10-7-1-1-7-1">
 <div class="para" id="sec-svd-uses-10-7-1-1-7-1-1">Explain why <span class="process-math">\(A^+\)</span> is an <span class="process-math">\(n\times m\)</span> matrix.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.7.a"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-1" title="Copy heading and permalink for Item 7.5.8.7.a" aria-label="Copy heading and permalink for Item 7.5.8.7.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-7-1-1-7-2">
 <div class="para" id="sec-svd-uses-10-7-1-1-7-2-1">If <span class="process-math">\(A\)</span> is an invertible, square matrix, explain why <span class="process-math">\(A^+=A^{-1}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.7.b"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-2" title="Copy heading and permalink for Item 7.5.8.7.b" aria-label="Copy heading and permalink for Item 7.5.8.7.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-7-1-1-7-3">
 <div class="para" id="sec-svd-uses-10-7-1-1-7-3-1">Explain why <span class="process-math">\(AA^+\bvec=\bhat\text{,}\)</span> the orthogonal projection of <span class="process-math">\(\bvec\)</span> onto <span class="process-math">\(\col(A)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.7.c"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-3" title="Copy heading and permalink for Item 7.5.8.7.c" aria-label="Copy heading and permalink for Item 7.5.8.7.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-7-1-1-7-4">
 <div class="para" id="sec-svd-uses-10-7-1-1-7-4-1">Explain why <span class="process-math">\(A^+A\xvec=\xhat\text{,}\)</span> the orthogonal projection of <span class="process-math">\(\xvec\)</span> onto <span class="process-math">\(\col(A^T)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.7.d"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-4" title="Copy heading and permalink for Item 7.5.8.7.d" aria-label="Copy heading and permalink for Item 7.5.8.7.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1-7-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1735,59 +1729,59 @@ B = \begin{bmatrix}
 \end{equation*}
 </div>
 <div class="para">The entries in these matrices are quite close to one another, but <span class="process-math">\(A\)</span> is invertible while <span class="process-math">\(B\)</span> is not.  It seems like <span class="process-math">\(A\)</span> is <em class="emphasis">almost</em> singular. In fact, we can measure how close a matrix is to being singular by forming the <em class="emphasis">condition number</em>, <span class="process-math">\(\sigma_1/\sigma_n\text{,}\)</span> the ratio of the largest to smallest singular value.  If <span class="process-math">\(A\)</span> were singular, the condition number would be undefined because the singular value <span class="process-math">\(\sigma_n=0\text{.}\)</span>  Therefore, we will think of matrices with large condition numbers as being close to singular.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-svd-uses-10-8-1-2-10">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-svd-uses-10-8-1-2-10">
 <li id="sec-svd-uses-10-8-1-2-10-1">
 <div class="para" id="sec-svd-uses-10-8-1-2-10-1-1">Define the matrix <span class="process-math">\(A\)</span> and find a singular value decomposition.  What is the condition number of <span class="process-math">\(A\text{?}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div id="sec-svd-uses-10-8-1-2-10-1-2" class="ptx-sagecell sagecell-sage"><script type="text/x-sage">
 </script></div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.8.a"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-1" title="Copy heading and permalink for Item 7.5.8.8.a" aria-label="Copy heading and permalink for Item 7.5.8.8.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-8-1-2-10-2">
 <div class="para logical" id="sec-svd-uses-10-8-1-2-10-2-1">
 <div class="para">Define the left singular vectors <span class="process-math">\(\uvec_1\)</span> and <span class="process-math">\(\uvec_2\text{.}\)</span>  Compare the results <span class="process-math">\(A^{-1}\bvec\)</span> when</div>
-<ol class="decimal ol-marker-2" id="sec-svd-uses-10-8-1-2-10-2-1-4">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-svd-uses-10-8-1-2-10-2-1-4">
 <li id="sec-svd-uses-10-8-1-2-10-2-1-4-1">
 <div class="para" id="sec-svd-uses-10-8-1-2-10-2-1-4-1-1">
 <span class="process-math">\(\bvec=\uvec_1+\uvec_2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2-1-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.8.b.1"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2-1-4-1" title="Copy heading and permalink for Item 7.5.8.8.b.1" aria-label="Copy heading and permalink for Item 7.5.8.8.b.1">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.1"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2-1-4-1" title="Copy heading and permalink for Item b.1" aria-label="Copy heading and permalink for Item b.1">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-8-1-2-10-2-1-4-2">
 <div class="para" id="sec-svd-uses-10-8-1-2-10-2-1-4-2-1">
 <span class="process-math">\(\bvec=2\uvec_1+\uvec_2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.8.b.2"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2-1-4-2" title="Copy heading and permalink for Item 7.5.8.8.b.2" aria-label="Copy heading and permalink for Item 7.5.8.8.b.2">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b.2"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2-1-4-2" title="Copy heading and permalink for Item b.2" aria-label="Copy heading and permalink for Item b.2">🔗</a></div>
 </li>
 </ol>
 <div class="para">Notice how a small change in the vector <span class="process-math">\(\bvec\)</span> leads to a small change in <span class="process-math">\(A^{-1}\bvec\text{.}\)</span>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.8.b"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2" title="Copy heading and permalink for Item 7.5.8.8.b" aria-label="Copy heading and permalink for Item 7.5.8.8.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-8-1-2-10-3">
 <div class="para logical" id="sec-svd-uses-10-8-1-2-10-3-1">
 <div class="para">Now compare the results <span class="process-math">\(A^{-1}\bvec\)</span> when</div>
-<ol class="decimal ol-marker-2" id="sec-svd-uses-10-8-1-2-10-3-1-2">
+<ol class="decimal" style="list-style: ptx-marker-2;" id="sec-svd-uses-10-8-1-2-10-3-1-2">
 <li id="sec-svd-uses-10-8-1-2-10-3-1-2-1">
 <div class="para" id="sec-svd-uses-10-8-1-2-10-3-1-2-1-1">
 <span class="process-math">\(\bvec=\uvec_1+\uvec_2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.8.c.1"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3-1-2-1" title="Copy heading and permalink for Item 7.5.8.8.c.1" aria-label="Copy heading and permalink for Item 7.5.8.8.c.1">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c.1"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3-1-2-1" title="Copy heading and permalink for Item c.1" aria-label="Copy heading and permalink for Item c.1">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-8-1-2-10-3-1-2-2">
 <div class="para" id="sec-svd-uses-10-8-1-2-10-3-1-2-2-1">
 <span class="process-math">\(\bvec=\uvec_1+2\uvec_2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.8.c.2"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3-1-2-2" title="Copy heading and permalink for Item 7.5.8.8.c.2" aria-label="Copy heading and permalink for Item 7.5.8.8.c.2">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c.2"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3-1-2-2" title="Copy heading and permalink for Item c.2" aria-label="Copy heading and permalink for Item c.2">🔗</a></div>
 </li>
 </ol>
 <div class="para">Notice now how a small change in <span class="process-math">\(\bvec\)</span> leads to a large change in <span class="process-math">\(A^{-1}\bvec\text{.}\)</span>
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.8.c"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3" title="Copy heading and permalink for Item 7.5.8.8.c" aria-label="Copy heading and permalink for Item 7.5.8.8.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-svd-uses-10-8-1-2-10-4">
 <div class="para logical" id="sec-svd-uses-10-8-1-2-10-4-1">
@@ -1802,7 +1796,7 @@ c_2\sigma_2\uvec_2.
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 7.5.8.8.d"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-4" title="Copy heading and permalink for Item 7.5.8.8.d" aria-label="Copy heading and permalink for Item 7.5.8.8.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-svd-uses-10-8-1-2-10-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 </ol>
 <div class="para">Generally speaking, a square matrix <span class="process-math">\(A\)</span> with a large condition number will demonstrate this type of behavior so that the computation of <span class="process-math">\(A^{-1}\)</span> is likely to be affected by round off error.  We call such a matrix <em class="emphasis">ill-conditioned</em>.</div>
@@ -1818,7 +1812,7 @@ c_2\sigma_2\uvec_2.
 </div></main>
 </div>
 <div id="ptx-page-footer" class="ptx-page-footer">
-<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
 </div>
 <script>diagcess.Base.init()</script>
 </body>

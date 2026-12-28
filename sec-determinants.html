@@ -17,9 +17,15 @@
 <title>Determinants</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link rel="stylesheet" href="_static/pretext/fonts/material-symbols-outlined.css">
 <link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
-<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<style>
+@counter-style ptx-marker-1 { system: extends lower-alpha; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-2 { system: extends decimal; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-3 { system: extends decimal; prefix: ''; suffix: '.. '; }
+@counter-style ptx-marker-4 { system: extends lower-roman; prefix: ''; suffix: '. '; }
+@counter-style ptx-marker-0 { system: extends lower-alpha; prefix: '('; suffix: ') '; }
+</style>
 <script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
 startMathJax({
 hasWebworkReps: false,
@@ -28,7 +34,7 @@ isReact: false,
 htmlPresentation: false,
 lang: "en-US",
 });
-</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+</script><script defer data-pretext-mathjax="true" onerror="this.dataset.loadFailed = 'true';" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta property="og:type" content="book">
 <meta name="twitter:title" content="Understanding Linear Algebra">
@@ -37,8 +43,8 @@ lang: "en-US",
 <meta name="twitter:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta property="og:description" content="A open-access textbook to support a two-course sequence in linear algebra that does not require calculus as a prerequisite. The text includes many activities designed to facilitate an active learning environment, embedded Sage cells to develop computational proficiency, and numerous realistic applications.">
 <meta name="twitter:card" content="summary">
-<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.48"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.48"></script><!--** eBookCongig is necessary to configure interactive       **-->
-<!--** Runestone components to run locally in reader's browser **-->
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.59"></script><script src="_static/pretext/js/dist/pretext-read-aloud.js?v=2.59"></script><!--** eBookConfig configures Runestone components to run      **-->
+<!--** locally in the reader's browser                         **-->
 <!--** No external communication:                              **-->
 <!--**     log level is 0, Runestone Services are disabled     **-->
 <script type="text/javascript">
@@ -49,25 +55,13 @@ eBookConfig.course = 'PTX_Course_Title_Here';
 eBookConfig.basecourse = 'PTX_Base_Course';
 eBookConfig.isLoggedIn = false;
 eBookConfig.email = '';
-eBookConfig.isInstructor = false;
 eBookConfig.logLevel = 0;
 eBookConfig.username = '';
-eBookConfig.readings = null;
-eBookConfig.activities = null;
-eBookConfig.downloadsEnabled = false;
-eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
-eBookConfig.build_info = "";
-eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.2.5';
-eBookConfig.jobehost = '';
-eBookConfig.proxyuri_runs = '';
-eBookConfig.proxyuri_files = '';
-eBookConfig.enable_chatcodes =  false;
+eBookConfig.runestone_version = '8.4.8';
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.18d8728f6d56e11d.bundle.js"></script><script src="_static/prefix-926.5c7038c8ef173faf.bundle.js"></script><script src="_static/prefix-runestone.b388362b5f43738a.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-926.229729d09512acc9.css">
-<link rel="stylesheet" type="text/css" href="_static/prefix-runestone.8086b62682b271d1.css">
+<script src="_static/prefix-runtime.192da8b8aa8af17e.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.e435badf01969432.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7bf230f34dbe9689.css">
 <script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://sagecell.sagemath.org/static/embedded_sagecell.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script><script>// Make *any* div with class 'sagecell-sage' an executable Sage cell
 // Their results will be linked, only within language type
@@ -707,7 +701,7 @@ sagecell.makeSagecell({
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-intro-dets-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-intro-dets-2-description" style="width: 160%; margin-left: -30%;">
 <div class="para" id="fig-intro-dets-2-2-1">The vectors <span class="process-math">\(\vvec_1=\twovec21\)</span> and <span class="process-math">\(\vvec_2=\twovec12\)</span> and two sets of lines parallel to these two vectors indicating the set of linear combinations formed by them.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-intro-dets-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1391,7 +1385,7 @@ A =
 <div class="para" id="sec-determinants-4-6-1-1">In this activity, we will find the determinant of some simple <span class="process-math">\(2\times2\)</span> matrices and discover some important properties of determinants.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-4-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <figure class="figure figure-like" id="js-det"><div class="interactive-iframe-container">
-<iframe id="interactive-det" style="width:600px; height:480px; display: block; " src="interactive-det-if.html" title="An interactive diagram for exploring the determinant."></iframe><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="interactive-det-description">
+<iframe id="interactive-det" style="width:600px; height:480px; display: block; " src="interactive-det-if.html" title="An interactive diagram for exploring the determinant."></iframe><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="interactive-det-description" style="width: 80%; margin-left: 10%;">
 <div class="para" id="interactive-det-2-1">An interactive diagram for exploring the determinant of <span class="process-math">\(2\times2\)</span> matrices.  Across the top, there is a <span class="process-math">\(2\times2\)</span> array of sliders that enable the reader to define a <span class="process-math">\(2\times2\)</span> matrix.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#interactive-det-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div> 
 <div class="para" id="interactive-det-2-2">Below the array of sliders is a set of coordinate axes and the two vectors defined as the columns of the matrix. The parallelogram formed by this pair of vectors is also shaded blue if the vectors are positively oriented and red if negative oriented.  The grid of parallel lines formed by the linear combinations of the vectors is also shown.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#interactive-det-2-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1412,7 +1406,7 @@ c \amp d \\
 <figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The geometric meaning of the determinant of a matrix.<div class="autopermalink" aria-hidden="true" data-description="Figure 3.4.8"><a tabindex="-1" href="#js-det" title="Copy heading and permalink for Figure 3.4.8" aria-label="Copy heading and permalink for Figure 3.4.8">🔗</a></div></figcaption>
 </figure> 
 <div class="para logical" id="sec-determinants-4-6-1-3">
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-4-6-1-3-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-4-6-1-3-1">
 <li id="sec-determinants-4-6-1-3-1-1">
 <div class="para" id="sec-determinants-4-6-1-3-1-1-1">Use the diagram to find the determinant of the matrix <span class="process-math">\(\left[\begin{array}{rr} -\frac12 \amp 0 \\ 0 \amp 2
 \end{array}\right]\text{.}\)</span> Along with <a href="sec-determinants.html#example-det-identity" class="xref" data-knowl="./knowl/xref/example-det-identity.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 3.4.5">Example 3.4.5</a>, what does this lead you to believe is generally true about the determinant of a diagonal matrix?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-4-6-1-3-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1874,7 +1868,7 @@ n\)</span> matrices by measuring the volume of a box defined by the columns of t
 <td>Repeat sonification output</td>
 </tr>
 </tbody>
-</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="figure-linear-dep-det-2-description">
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="figure-linear-dep-det-2-description" style="width: 200%; margin-left: -50%;">
 <div class="para" id="figure-linear-dep-det-2-2-1">A parallelogram that is collapsed onto a line segment. The vertices of the parallelogram are at the origin, <span class="process-math">\((1,2)\text{,}\)</span> <span class="process-math">\((0,0)\text{,}\)</span> and <span class="process-math">\((-1,-2)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#figure-linear-dep-det-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </div></details>
@@ -1967,7 +1961,7 @@ R = \left[\begin{array}{rrr}
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-5-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <article class="proposition theorem-like" id="proposition-det-row-operations"><h3 class="heading">
-<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.13</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">The effect of row operations on the determinant.</span>
+<span class="type">Proposition</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">3.4.13</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">The effect of row operations on the determinant.</span>
 </h3>
 <div class="para logical" id="proposition-det-row-operations-2-1">
 <ul class="disc" id="proposition-det-row-operations-2-1-1">
@@ -1997,7 +1991,7 @@ R = \left[\begin{array}{rrr}
 </h3>
 <div class="para logical" id="sec-determinants-5-9-1-1">
 <div class="para">We will investigate the connection between the determinant of a matrix and its invertibility using Gaussian elimination.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-5-9-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-5-9-1-1-1">
 <li id="sec-determinants-5-9-1-1-1-1">
 <div class="para logical" id="sec-determinants-5-9-1-1-1-1-1">
 <div class="para">Consider the two upper triangular matrices</div>
@@ -2351,7 +2345,7 @@ A =
 </h3>
 <div class="para logical" id="sec-determinants-6-6-1-1">
 <div class="para">We will explore cofactor expansions through some examples.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-6-6-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-6-6-1-1-1">
 <li id="sec-determinants-6-6-1-1-1-1">
 <div class="para logical" id="sec-determinants-6-6-1-1-1-1-1">
 <div class="para">Using a cofactor expansion, show that the determinant of the following matrix</div>
@@ -2496,16 +2490,16 @@ B =
 \end{array}\right]\text{.}
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-1-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-1-1-1-2">
 <li id="sec-determinants-8-1-1-1-2-1">
 <div class="para" id="sec-determinants-8-1-1-1-2-1-1">Find the determinants of <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> using row operations.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-1-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.1.a"><a tabindex="-1" href="#sec-determinants-8-1-1-1-2-1" title="Copy heading and permalink for Item 3.4.6.1.a" aria-label="Copy heading and permalink for Item 3.4.6.1.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-1-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-1-1-1-2-2">
 <div class="para" id="sec-determinants-8-1-1-1-2-2-1">Now find the determinants of <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> using cofactor expansions to verify your results<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-1-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.1.b"><a tabindex="-1" href="#sec-determinants-8-1-1-1-2-2" title="Copy heading and permalink for Item 3.4.6.1.b" aria-label="Copy heading and permalink for Item 3.4.6.1.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-1-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2516,16 +2510,16 @@ B =
 <div class="para logical" id="sec-determinants-8-2-1-1">
 <div class="para">This exercise concerns rotations and reflections in <span class="process-math">\(\real^2\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-2-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-2-1-1-2">
 <li id="sec-determinants-8-2-1-1-2-1">
 <div class="para" id="sec-determinants-8-2-1-1-2-1-1">Suppose that <span class="process-math">\(A\)</span> is the matrix that performs a counterclockwise rotation in <span class="process-math">\(\real^2\text{.}\)</span>  Draw a typical picture of the vectors that form the columns of <span class="process-math">\(A\)</span> and use the geometric definition of the determinant to determine <span class="process-math">\(\det(A)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.2.a"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-1" title="Copy heading and permalink for Item 3.4.6.2.a" aria-label="Copy heading and permalink for Item 3.4.6.2.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-2-1-1-2-2">
 <div class="para" id="sec-determinants-8-2-1-1-2-2-1">Suppose that <span class="process-math">\(B\)</span> is the matrix that performs a reflection in a line passing through the origin.  Draw a typical picture of the columns of <span class="process-math">\(B\)</span> and use the geometric definition of the determinant to determine <span class="process-math">\(\det(B)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.2.b"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-2" title="Copy heading and permalink for Item 3.4.6.2.b" aria-label="Copy heading and permalink for Item 3.4.6.2.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-determinants-8-2-1-1-2-3">
 <div class="para logical" id="sec-determinants-8-2-1-1-2-3-1">
@@ -2546,7 +2540,7 @@ B = \left[\begin{array}{rr}
 <div class="para">Compute the determinants of <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> and verify that they agree with what you found in the earlier parts of this exercise.</div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.2.c"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-3" title="Copy heading and permalink for Item 3.4.6.2.c" aria-label="Copy heading and permalink for Item 3.4.6.2.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-determinants-8-2-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2557,11 +2551,11 @@ B = \left[\begin{array}{rr}
 <div class="para logical" id="sec-determinants-8-3-1-1">
 <div class="para">In the next chapter, we will say that matrices <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> are <em class="emphasis">similar</em> if there is a matrix <span class="process-math">\(P\)</span> such that <span class="process-math">\(A= PBP^{-1}\text{.}\)</span>
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-3-1-1-6">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-3-1-1-6">
 <li id="sec-determinants-8-3-1-1-6-1">
 <div class="para" id="sec-determinants-8-3-1-1-6-1-1">Suppose that <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> are matrices and that there is a matrix <span class="process-math">\(P\)</span> such that <span class="process-math">\(A=PBP^{-1}\text{.}\)</span>  Explain why <span class="process-math">\(\det(A) = \det(B)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-3-1-1-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.3.a"><a tabindex="-1" href="#sec-determinants-8-3-1-1-6-1" title="Copy heading and permalink for Item 3.4.6.3.a" aria-label="Copy heading and permalink for Item 3.4.6.3.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-3-1-1-6-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-3-1-1-6-2">
 <div class="para logical" id="sec-determinants-8-3-1-1-6-2-1">
@@ -2581,7 +2575,7 @@ P^{-1}\text{.}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-3-1-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.3.b"><a tabindex="-1" href="#sec-determinants-8-3-1-1-6-2" title="Copy heading and permalink for Item 3.4.6.3.b" aria-label="Copy heading and permalink for Item 3.4.6.3.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-3-1-1-6-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2601,11 +2595,11 @@ A = \left[\begin{array}{rrr}
 \end{equation*}
 </div>
 <div class="para">where <span class="process-math">\(k\)</span> is a parameter.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-4-1-1-3">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-4-1-1-3">
 <li id="sec-determinants-8-4-1-1-3-1">
 <div class="para" id="sec-determinants-8-4-1-1-3-1-1">Find an expression for <span class="process-math">\(\det(A)\)</span> in terms of the parameter <span class="process-math">\(k\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-4-1-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.4.a"><a tabindex="-1" href="#sec-determinants-8-4-1-1-3-1" title="Copy heading and permalink for Item 3.4.6.4.a" aria-label="Copy heading and permalink for Item 3.4.6.4.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-4-1-1-3-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-4-1-1-3-2">
 <div class="para logical" id="sec-determinants-8-4-1-1-3-2-1">
@@ -2620,7 +2614,7 @@ A = \left[\begin{array}{rrr}
 <div class="para">are linearly independent.</div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-4-1-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.4.b"><a tabindex="-1" href="#sec-determinants-8-4-1-1-3-2" title="Copy heading and permalink for Item 3.4.6.4.b" aria-label="Copy heading and permalink for Item 3.4.6.4.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-4-1-1-3-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2630,32 +2624,32 @@ A = \left[\begin{array}{rrr}
 <article class="exercise exercise-like" id="sec-determinants-8-5"><h3 class="heading"><span class="codenumber">5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-determinants-8-5-1-1">
 <div class="para">Determine whether the following statements are true or false and explain your response.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-5-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-5-1-1-1">
 <li id="sec-determinants-8-5-1-1-1-1">
 <div class="para" id="sec-determinants-8-5-1-1-1-1-1">If we have a square matrix <span class="process-math">\(A\)</span> and multiply the first row by <span class="process-math">\(5\)</span> and add it to the third row to obtain <span class="process-math">\(A'\text{,}\)</span> then <span class="process-math">\(\det(A') = 5\det(A)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.5.a"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-1" title="Copy heading and permalink for Item 3.4.6.5.a" aria-label="Copy heading and permalink for Item 3.4.6.5.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-5-1-1-1-2">
 <div class="para" id="sec-determinants-8-5-1-1-1-2-1">If we interchange two rows of a matrix, then the determinant is unchanged.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.5.b"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-2" title="Copy heading and permalink for Item 3.4.6.5.b" aria-label="Copy heading and permalink for Item 3.4.6.5.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-determinants-8-5-1-1-1-3">
 <div class="para" id="sec-determinants-8-5-1-1-1-3-1">If we scale a row of the matrix <span class="process-math">\(A\)</span> by <span class="process-math">\(17\)</span> to obtain <span class="process-math">\(A'\text{,}\)</span> then <span class="process-math">\(\det(A') =
 17\det(A)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.5.c"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-3" title="Copy heading and permalink for Item 3.4.6.5.c" aria-label="Copy heading and permalink for Item 3.4.6.5.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-determinants-8-5-1-1-1-4">
 <div class="para" id="sec-determinants-8-5-1-1-1-4-1">If <span class="process-math">\(A\)</span> and <span class="process-math">\(A'\)</span> are row equivalent and <span class="process-math">\(\det(A') = 0\text{,}\)</span> then <span class="process-math">\(\det(A) = 0\)</span> also.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.5.d"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-4" title="Copy heading and permalink for Item 3.4.6.5.d" aria-label="Copy heading and permalink for Item 3.4.6.5.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 <li id="sec-determinants-8-5-1-1-1-5">
 <div class="para" id="sec-determinants-8-5-1-1-1-5-1">If <span class="process-math">\(A\)</span> is row equivalent to the identity matrix, then <span class="process-math">\(\det(A) = \det(I) = 1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.5.e"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-5" title="Copy heading and permalink for Item 3.4.6.5.e" aria-label="Copy heading and permalink for Item 3.4.6.5.e">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item e"><a tabindex="-1" href="#sec-determinants-8-5-1-1-1-5" title="Copy heading and permalink for Item e" aria-label="Copy heading and permalink for Item e">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2665,36 +2659,36 @@ A = \left[\begin{array}{rrr}
 <article class="exercise exercise-like" id="sec-determinants-8-6"><h3 class="heading"><span class="codenumber">6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-determinants-8-6-1-1">
 <div class="para">Suppose that <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> are <span class="process-math">\(5\times5\)</span> matrices such that <span class="process-math">\(\det(A) = -2\)</span> and <span class="process-math">\(\det(B) = 5\text{.}\)</span> Find the following determinants:</div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-6-1-1-6">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-6-1-1-6">
 <li id="sec-determinants-8-6-1-1-6-1">
 <div class="para" id="sec-determinants-8-6-1-1-6-1-1">
 <span class="process-math">\(\det(2A)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.6.a"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-1" title="Copy heading and permalink for Item 3.4.6.6.a" aria-label="Copy heading and permalink for Item 3.4.6.6.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-6-1-1-6-2">
 <div class="para" id="sec-determinants-8-6-1-1-6-2-1">
 <span class="process-math">\(\det(A^3)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.6.b"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-2" title="Copy heading and permalink for Item 3.4.6.6.b" aria-label="Copy heading and permalink for Item 3.4.6.6.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-determinants-8-6-1-1-6-3">
 <div class="para" id="sec-determinants-8-6-1-1-6-3-1">
 <span class="process-math">\(\det(AB)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.6.c"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-3" title="Copy heading and permalink for Item 3.4.6.6.c" aria-label="Copy heading and permalink for Item 3.4.6.6.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-determinants-8-6-1-1-6-4">
 <div class="para" id="sec-determinants-8-6-1-1-6-4-1">
 <span class="process-math">\(\det(-A)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.6.d"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-4" title="Copy heading and permalink for Item 3.4.6.6.d" aria-label="Copy heading and permalink for Item 3.4.6.6.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 <li id="sec-determinants-8-6-1-1-6-5">
 <div class="para" id="sec-determinants-8-6-1-1-6-5-1">
 <span class="process-math">\(\det(AB^{-1})\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-5-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.6.e"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-5" title="Copy heading and permalink for Item 3.4.6.6.e" aria-label="Copy heading and permalink for Item 3.4.6.6.e">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item e"><a tabindex="-1" href="#sec-determinants-8-6-1-1-6-5" title="Copy heading and permalink for Item e" aria-label="Copy heading and permalink for Item e">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-6-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2704,16 +2698,16 @@ A = \left[\begin{array}{rrr}
 <article class="exercise exercise-like" id="sec-determinants-8-7"><h3 class="heading"><span class="codenumber">7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-determinants-8-7-1-1">
 <div class="para">Suppose that <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> are <span class="process-math">\(n\times n\)</span> matrices.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-7-1-1-4">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-7-1-1-4">
 <li id="sec-determinants-8-7-1-1-4-1">
 <div class="para" id="sec-determinants-8-7-1-1-4-1-1">If <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> are both invertible, use determinants to explain why <span class="process-math">\(AB\)</span> is invertible.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-7-1-1-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.7.a"><a tabindex="-1" href="#sec-determinants-8-7-1-1-4-1" title="Copy heading and permalink for Item 3.4.6.7.a" aria-label="Copy heading and permalink for Item 3.4.6.7.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-7-1-1-4-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-7-1-1-4-2">
 <div class="para" id="sec-determinants-8-7-1-1-4-2-1">If <span class="process-math">\(AB\)</span> is invertible, use determinants to explain why both <span class="process-math">\(A\)</span> and <span class="process-math">\(B\)</span> are invertible.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-7-1-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.7.b"><a tabindex="-1" href="#sec-determinants-8-7-1-1-4-2" title="Copy heading and permalink for Item 3.4.6.7.b" aria-label="Copy heading and permalink for Item 3.4.6.7.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-7-1-1-4-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-7-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2723,26 +2717,26 @@ A = \left[\begin{array}{rrr}
 <article class="exercise exercise-like" id="sec-determinants-8-8"><h3 class="heading"><span class="codenumber">8<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h3>
 <div class="para logical" id="sec-determinants-8-8-1-1">
 <div class="para">Provide a justification for your responses to the following questions.</div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-8-1-1-1">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-8-1-1-1">
 <li id="sec-determinants-8-8-1-1-1-1">
 <div class="para" id="sec-determinants-8-8-1-1-1-1-1">If every entry in one row of a matrix is zero, what can you say about the determinant?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.8.a"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-1" title="Copy heading and permalink for Item 3.4.6.8.a" aria-label="Copy heading and permalink for Item 3.4.6.8.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-8-1-1-1-2">
 <div class="para" id="sec-determinants-8-8-1-1-1-2-1">If two rows of a square matrix are identical, what can you say about the determinant?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.8.b"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-2" title="Copy heading and permalink for Item 3.4.6.8.b" aria-label="Copy heading and permalink for Item 3.4.6.8.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-determinants-8-8-1-1-1-3">
 <div class="para" id="sec-determinants-8-8-1-1-1-3-1">If two columns of a square matrix are identical, what can you say about the determinant?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.8.c"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-3" title="Copy heading and permalink for Item 3.4.6.8.c" aria-label="Copy heading and permalink for Item 3.4.6.8.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-determinants-8-8-1-1-1-4">
 <div class="para" id="sec-determinants-8-8-1-1-1-4-1">If one column of a matrix is a linear combination of the others, what can you say about the determinant?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.8.d"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-4" title="Copy heading and permalink for Item 3.4.6.8.d" aria-label="Copy heading and permalink for Item 3.4.6.8.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-determinants-8-8-1-1-1-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-8-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2761,21 +2755,21 @@ A = \left[\begin{array}{rrr}
 \end{array}\right]\text{.}
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-9-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-9-1-1-2">
 <li id="sec-determinants-8-9-1-1-2-1">
 <div class="para" id="sec-determinants-8-9-1-1-2-1-1">Assuming that <span class="process-math">\(\det(A) = 0\text{,}\)</span> rewrite the equation in terms of <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(z\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.9.a"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-1" title="Copy heading and permalink for Item 3.4.6.9.a" aria-label="Copy heading and permalink for Item 3.4.6.9.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-9-1-1-2-2">
 <div class="para" id="sec-determinants-8-9-1-1-2-2-1">Explain why <span class="process-math">\(\vvec_1\)</span> and <span class="process-math">\(\vvec_2\text{,}\)</span> the first two columns of <span class="process-math">\(A\text{,}\)</span> satisfy the equation you found in the previous part.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.9.b"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-2" title="Copy heading and permalink for Item 3.4.6.9.b" aria-label="Copy heading and permalink for Item 3.4.6.9.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-determinants-8-9-1-1-2-3">
 <div class="para" id="sec-determinants-8-9-1-1-2-3-1">Explain why the solution space of this equation is the plane spanned by <span class="process-math">\(\vvec_1\)</span> and <span class="process-math">\(\vvec_2\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.9.c"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-3" title="Copy heading and permalink for Item 3.4.6.9.c" aria-label="Copy heading and permalink for Item 3.4.6.9.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-determinants-8-9-1-1-2-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-9-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2807,21 +2801,21 @@ P = \left[\begin{array}{rrr}
 \end{array}\right]\text{.}
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-10-1-2-5">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-10-1-2-5">
 <li id="sec-determinants-8-10-1-2-5-1">
 <div class="para" id="sec-determinants-8-10-1-2-5-1-1">Explain why the matrix <span class="process-math">\(AR\)</span> is obtained from <span class="process-math">\(A\)</span> by replacing the first column <span class="process-math">\(\vvec_1\)</span> by <span class="process-math">\(\vvec_1 - 3\vvec_3\text{.}\)</span>  We call this a column replacement operation.  Explain why column replacement operations do not change the determinant.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.10.a"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-1" title="Copy heading and permalink for Item 3.4.6.10.a" aria-label="Copy heading and permalink for Item 3.4.6.10.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-10-1-2-5-2">
 <div class="para" id="sec-determinants-8-10-1-2-5-2-1">Explain why the matrix <span class="process-math">\(AS\)</span> is obtained from <span class="process-math">\(A\)</span> by multiplying the second column by <span class="process-math">\(3\text{.}\)</span> Explain the effect that scaling a column has on the determinant of a matrix.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.10.b"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-2" title="Copy heading and permalink for Item 3.4.6.10.b" aria-label="Copy heading and permalink for Item 3.4.6.10.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-determinants-8-10-1-2-5-3">
 <div class="para" id="sec-determinants-8-10-1-2-5-3-1">Explain why the matrix <span class="process-math">\(AP\)</span> is obtained from <span class="process-math">\(A\)</span> by interchanging the first and third columns.  What is the effect of this operation on the determinant?<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.10.c"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-3" title="Copy heading and permalink for Item 3.4.6.10.c" aria-label="Copy heading and permalink for Item 3.4.6.10.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 <li id="sec-determinants-8-10-1-2-5-4">
 <div class="para logical" id="sec-determinants-8-10-1-2-5-4-1">
@@ -2837,7 +2831,7 @@ A=\left[\begin{array}{rrr}
 </div>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.10.d"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-4" title="Copy heading and permalink for Item 3.4.6.10.d" aria-label="Copy heading and permalink for Item 3.4.6.10.d">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item d"><a tabindex="-1" href="#sec-determinants-8-10-1-2-5-4" title="Copy heading and permalink for Item d" aria-label="Copy heading and permalink for Item d">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-10-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2911,16 +2905,16 @@ D = \left[\begin{array}{rrrrr}
 \end{aligned}
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-12-1-1-2">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-12-1-1-2">
 <li id="sec-determinants-8-12-1-1-2-1">
 <div class="para" id="sec-determinants-8-12-1-1-2-1-1">Use row (and/or column) operations to find the determinants of these matrices.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-12-1-1-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.12.a"><a tabindex="-1" href="#sec-determinants-8-12-1-1-2-1" title="Copy heading and permalink for Item 3.4.6.12.a" aria-label="Copy heading and permalink for Item 3.4.6.12.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-12-1-1-2-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-12-1-1-2-2">
 <div class="para" id="sec-determinants-8-12-1-1-2-2-1">Write the <span class="process-math">\(6\times6\)</span> and <span class="process-math">\(7\times7\)</span> matrices that follow in this pattern and state their determinants based on what you have seen.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-12-1-1-2-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.12.b"><a tabindex="-1" href="#sec-determinants-8-12-1-1-2-2" title="Copy heading and permalink for Item 3.4.6.12.b" aria-label="Copy heading and permalink for Item 3.4.6.12.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-12-1-1-2-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-12-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2939,22 +2933,22 @@ V = \left[\begin{array}{rrr}
 \end{array}\right]\text{.}
 \end{equation*}
 </div>
-<ol class="lower-alpha ol-marker-1" id="sec-determinants-8-13-1-1-3">
+<ol class="lower-alpha" style="list-style: ptx-marker-1;" id="sec-determinants-8-13-1-1-3">
 <li id="sec-determinants-8-13-1-1-3-1">
 <div class="para" id="sec-determinants-8-13-1-1-3-1-1">Use row operations to explain why <span class="process-math">\(\det(V) =
 (b-a)(c-a)(c-b)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.13.a"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-1" title="Copy heading and permalink for Item 3.4.6.13.a" aria-label="Copy heading and permalink for Item 3.4.6.13.a">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item a"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-1" title="Copy heading and permalink for Item a" aria-label="Copy heading and permalink for Item a">🔗</a></div>
 </li>
 <li id="sec-determinants-8-13-1-1-3-2">
 <div class="para" id="sec-determinants-8-13-1-1-3-2-1">Explain why <span class="process-math">\(V\)</span> is invertible if and only if <span class="process-math">\(a\text{,}\)</span> <span class="process-math">\(b\text{,}\)</span> and <span class="process-math">\(c\)</span> are all distinct real numbers.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.13.b"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-2" title="Copy heading and permalink for Item 3.4.6.13.b" aria-label="Copy heading and permalink for Item 3.4.6.13.b">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item b"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-2" title="Copy heading and permalink for Item b" aria-label="Copy heading and permalink for Item b">🔗</a></div>
 </li>
 <li id="sec-determinants-8-13-1-1-3-3">
 <div class="para" id="sec-determinants-8-13-1-1-3-3-1">There is a natural way to generalize this to a <span class="process-math">\(4\times4\)</span> matrix with parameters <span class="process-math">\(a\text{,}\)</span> <span class="process-math">\(b\text{,}\)</span> <span class="process-math">\(c\text{,}\)</span> and <span class="process-math">\(d\text{.}\)</span>  Write this matrix and state its determinant based on your previous work.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" aria-hidden="true" data-description="Item 3.4.6.13.c"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-3" title="Copy heading and permalink for Item 3.4.6.13.c" aria-label="Copy heading and permalink for Item 3.4.6.13.c">🔗</a></div>
+<div class="autopermalink" aria-hidden="true" data-description="Item c"><a tabindex="-1" href="#sec-determinants-8-13-1-1-3-3" title="Copy heading and permalink for Item c" aria-label="Copy heading and permalink for Item c">🔗</a></div>
 </li>
 </ol>
 <div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-determinants-8-13-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -2971,7 +2965,7 @@ V = \left[\begin{array}{rrr}
 </div></main>
 </div>
 <div id="ptx-page-footer" class="ptx-page-footer">
-<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" alt="Runestone Academy logo" src="data:image/png;base64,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"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" alt="MathJax logo" src="data:image/png;base64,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"></a>
 </div>
 <script>diagcess.Base.init()</script>
 </body>
