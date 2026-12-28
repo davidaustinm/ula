@@ -2174,9 +2174,9 @@
         <md alignment="align">
           <mrow>
             U = \begin{bmatrix}
-            1/\sqrt{2}\amp 1/\sqrt{3} \amp -1/\sqrt{6}\\
-            0\amp 1/\sqrt{3} \amp 2/\sqrt{6}\\
-            -1/\sqrt{2} \amp 1/\sqrt{3}\amp -1/\sqrt{6} \\
+            \frac1{\sqrt{2}}\amp \frac1{\sqrt{3}} \amp -\frac1{\sqrt{6}}\\
+            0\amp \frac1{\sqrt{3}} \amp \frac2{\sqrt{6}}\\
+            -\frac1{\sqrt{2}} \amp \frac1{\sqrt{3}}\amp -\frac1{\sqrt{6}} \\
             \end{bmatrix}
           </mrow>
         </md>
@@ -2194,64 +2194,64 @@
           <mrow>
             V =\displaystyle
             \begin{bmatrix}
-            2/\sqrt{5}\amp -1/\sqrt{5} \\
-            1/\sqrt{5}\amp 2/\sqrt{5} \\
+            \frac2{\sqrt{5}}\amp -\frac1{\sqrt{5}} \\
+            \frac1{\sqrt{5}}\amp \frac2{\sqrt{5}} \\
             \end{bmatrix}
           </mrow>
         </md>
-        Match each subspace on the left with its description on the
+        Match each subspace on the left with its basis on the
         right.</p>
       </statement>
-      <cardsort>
-        <match>
-          <premise>
-            <p>
-              <m>\laspan{\threevec{1/\sqrt{2}}{0}{-1/\sqrt{2}},\threevec{1/\sqrt{3}}{1/\sqrt{3}}{1/\sqrt{3}}}</m>
-            </p>
-          </premise>
-          <response>
-            <p>
-              <m>\col(A)</m>
-            </p>
-          </response>
-        </match>
-        <match>
-          <premise>
-            <p>
-              <m>\laspan{\twovec00}</m>
-            </p>
-          </premise>
-          <response>
-            <p>
-              <m>\nul(A)</m>
-            </p>
-          </response>
-        </match>
-        <match>
-          <premise>
-            <p>
-              <m>\laspan{\twovec{2/\sqrt{5}}{1/\sqrt{5}},\twovec{-1/\sqrt{5}}{2/\sqrt{5}}}</m>
-            </p>
-          </premise>
-          <response>
-            <p>
-              <m>\col(A^T)</m>
-            </p>
-          </response>
-        </match>
-        <match>
-          <premise>
-            <p>
-              <m>\laspan{\threevec{-1/\sqrt{6}}{2/\sqrt{6}}{-1/\sqrt{6}}}</m>
-            </p>
-          </premise>
-          <response>
-            <p>
-              <m>\nul(A^T)</m>
-            </p>
-          </response>
-        </match>
-      </cardsort>
+      <matching>
+        <premise ref="matching-col-A">
+          <p>
+            <m>\col(A)</m>
+          </p>
+        </premise>
+        <premise ref="matching-nul-A">
+          <p>
+            <m>\nul(A)</m>
+          </p>
+        </premise>
+        <premise ref="matching-col-A-T">
+          <p>
+            <m>\col(A^T)</m>
+          </p>
+        </premise>
+        <premise ref="matching-nul-A-T">
+          <p>
+            <m>\nul(A^T)</m>
+          </p>
+        </premise>
+        <response xml:id="matching-col-A" order="1">
+          <p>
+            <md>
+              \left\{\threevec{\frac1{\sqrt{2}}}{0}{-\frac1{\sqrt{2}}},\threevec{\frac1{\sqrt{3}}}{\frac1{\sqrt{3}}}{\frac1{\sqrt{3}}}\right\}
+            </md>
+          </p>
+        </response>
+        <response xml:id="matching-nul-A" order="2">
+          <p>
+            <md>
+              \left\{\twovec00\right\}
+            </md>
+          </p>
+        </response>
+        <response xml:id="matching-col-A-T" order="3">
+          <p>
+            <md>
+              \left\{\twovec{\frac2{\sqrt{5}}}{\frac1{\sqrt{5}}},\twovec{-\frac1{\sqrt{5}}}{\frac2{\sqrt{5}}}\right\}
+            </md>
+          </p>
+        </response>
+        <response xml:id="matching-nul-A-T" order="4">
+          <p>
+            <md>
+              \left\{\threevec{-\frac1{\sqrt{6}}}{\frac2{\sqrt{6}}}{-\frac1{\sqrt{6}}}\right\}
+            </md>
+          </p>
+        </response>
+      </matching>
     </exercise>
 
   <exercise component="proteus"
@@ -2319,13 +2319,15 @@
             0.78\amp -0.24\amp 0.58\\
             -0.18\amp 0.80 \amp 0.58\\
             0.60 \amp 0.55\amp -0.58\\
-            \end{bmatrix}
-          </mrow>
-          <mrow>\Sigma = \amp \begin{bmatrix}
+            \end{bmatrix},
+            \amp
+            \Sigma = \amp \begin{bmatrix}
             5.30 \amp 0 \amp 0 \amp 0 \\
             0 \amp 3.99 \amp 0 \amp 0 \\
             0 \amp 0 \amp 0 \amp 0 \\
             \end{bmatrix}
+          </mrow>
+          <mrow>
           </mrow>
           <mrow>V = \amp \begin{bmatrix}
             0.70 \amp -0.11\amp 0.65\amp 0.28\\
@@ -2372,59 +2374,60 @@
     <task label="ula_proteus_7_4_SVD_find_rank_and_bases_for_subspaces_v1_b">
       <statement>
         <p>
-          Match each span on the left with its description on the right.
+          Match each subspace on the left with its basis on the right.
         </p>
       </statement>
-      <cardsort>
-        <match>
-          <premise>
-            <p>
-              <m>\left\{\fourvec{0.65}{-0.14}{-0.62}{0.42},\fourvec{0.28}{0.95}{0.11}{0.06} \right\}</m>
-            </p>
-          </premise>
-          <response>
-            <p>
-              <m>\nul(A)</m>
-            </p>
-          </response>
-        </match>
-        <match>
-          <premise>
-            <p>
-              <m>\left\{ \threevec{0.58}{0.58}{-0.58}\right\}</m>
-            </p>
-          </premise>
-          <response>
-            <p>
-              <m>\nul(A^T)</m>
-            </p>
-          </response>
-        </match>
-        <match>
-          <premise>
-            <p>
-              <m>\left\{\fourvec{0.70}{-0.26}{0.60}{-0.28},\fourvec{-0.11}{-0.08}{0.49}{0.86}\right\}</m>
-            </p>
-          </premise>
-          <response>
-            <p>
-              <m>\col(A^T)</m>
-            </p>
-          </response>
-        </match>
-        <match>
-          <premise>
-            <p>
-              <m>\left\{ \threevec{0.78}{-0.18}{0.60}, \threevec{-0.24}{0.80}{0.55}\right\}</m>
-            </p>
-          </premise>
-          <response>
-            <p>
-              <m>\col(A)</m>
-            </p>
-          </response>
-        </match>
-      </cardsort>
+      <matching>
+        <response xml:id="matching-svd-nul-A">
+          <p>
+            <md>
+              \left\{\fourvec{0.65}{-0.14}{-0.62}{0.42},\fourvec{0.28}{0.95}{0.11}{0.06}\right\}
+            </md>
+          </p>
+        </response>
+        <premise ref="matching-svd-nul-A">
+          <p>
+            <m>\nul(A)</m>
+          </p>
+        </premise>
+        <response xml:id="matching-svd-nul-A-T">
+          <p>
+            <md>
+              \left\{ \threevec{0.58}{0.58}{-0.58}\right\}
+
+            </md>
+          </p>
+        </response>
+        <premise ref="matching-svd-nul-A-T">
+          <p>
+            <m>\nul(A^T)</m>
+          </p>
+        </premise>
+        <response xml:id="matching-svd-col-A-T">
+          <p>
+            <md>
+              \left\{\fourvec{0.70}{-0.26}{0.60}{-0.28},\fourvec{-0.11}{-0.08}{0.49}{0.86}\right\}
+            </md>
+          </p>
+        </response>
+        <premise ref="matching-svd-col-A-T">
+          <p>
+            <m>\col(A^T)</m>
+          </p>
+        </premise>
+        <response xml:id="matching-svd-col-A">
+          <p>
+            <md>
+              \left\{ \threevec{0.78}{-0.18}{0.60}, \threevec{-0.24}{0.80}{0.55}\right\}
+            </md>
+          </p>
+        </response>
+        <premise ref="matching-svd-col-A">
+          <p>
+            <m>\col(A)</m>
+          </p>
+        </premise>
+      </matching>
     </task>
   </exercise>
 
