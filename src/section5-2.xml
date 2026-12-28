@@ -557,7 +557,7 @@ power(A, x0, 20)
 	  <input>
 def inverse_power(A, x, N):
     for i in range(N):
-        x = A \ x
+        x = A.solve_right(x)
         m = max([comp for comp in x], key=abs).numerical_approx(digits=14)
         x = 1/float(m)*x
         print (1/float(m), x)
@@ -717,7 +717,7 @@ inverse_power(A, x0, 20)
 def find_closest_eigenvalue(A, s, x, N):
     B = A-s*identity_matrix(A.nrows())
     for i in range(N):
-        x = B \ x
+        x = B.solve_right(x)
         m = max([comp for comp in x], key=abs).numerical_approx(digits=14)
         x = 1/float(m)*x
         print (1/float(m)+s, x)
